@@ -100,7 +100,7 @@ export default function LiveTracker({ lang, races, daysLeft, onFeed }: { lang: L
         )}
       </div>
 
-      {(phase === 'before' || phase === null) && <p className="mt-2 text-sm text-neutral-400">{t(lang, 'livePre')}</p>}
+      {phase === 'before' && <p className="mt-2 text-sm text-neutral-400">{t(lang, 'livePre')}</p>}
       {phase === 'window' && !feed && <p className="mt-2 text-sm text-neutral-400">{t(lang, waitingKey)}</p>}
       {phase === 'after' && !feed && <p className="mt-2 text-sm text-neutral-400">{t(lang, 'liveClosed')}</p>}
 
@@ -143,6 +143,8 @@ export default function LiveTracker({ lang, races, daysLeft, onFeed }: { lang: L
           </table>
         </div>
       )}
+
+      {feed && <p className="mt-3 text-xs text-neutral-500">{t(lang, 'liveInterim')}</p>}
 
       <ul className="mt-3 space-y-1 text-xs text-neutral-500">
         <li>{t(lang, 'liveWindow', { start: TRACKER_WINDOW.start, end: TRACKER_WINDOW.end })}</li>

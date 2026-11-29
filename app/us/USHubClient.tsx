@@ -34,6 +34,7 @@ import {
 import { HOUSE_DISTRICTS } from './lib/house-districts';
 import { ELECTION_DAY } from './lib/live';
 import LiveTracker from './components/LiveTracker';
+import FinalResults from './components/FinalResults';
 import { NYT_SIENA_OCT_2026, OTHER_RECENT_POLLS, POLL_SOURCE_URLS, type PollRace } from './lib/polls';
 import { forecastRunId } from './lib/run';
 import { daysSince } from './lib/schedule';
@@ -126,7 +127,6 @@ export default function USHubClient({ initialLang = 'ko', initialTab = 'forecast
   const [lang, setLang] = useState<Lang>(initialLang);
   const [daysLeft, setDaysLeft] = useState<number | null>(null);
   const [inputAge, setInputAge] = useState<number | null>(null);
-  const [feedAt, setFeedAt] = useState<string | null>(null);
   const [tab, setTab] = useState<Tab>(initialTab);
 
   useEffect(() => {
@@ -203,17 +203,15 @@ export default function USHubClient({ initialLang = 'ko', initialTab = 'forecast
         {/* Header */}
         <header className="mb-6">
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            {feedAt && (
-              <span className="rounded bg-white/5 px-2 py-1 text-neutral-400">
-                {t(lang, 'resultsAsOf', {
-                  date: new Date(feedAt).toLocaleDateString(lang === 'ko' ? 'ko-KR' : 'en-US', {
-                    month: 'short',
-                    day: 'numeric',
-                    year: 'numeric',
-                  }),
-                })}
-              </span>
-            )}
+            <span className="rounded bg-white/5 px-2 py-1 text-neutral-400">
+              {t(lang, 'resultsAsOf', {
+                date: new Date('2026-11-28T12:00:00-05:00').toLocaleDateString(lang === 'ko' ? 'ko-KR' : 'en-US', {
+                  month: 'short',
+                  day: 'numeric',
+                  year: 'numeric',
+                }),
+              })}
+            </span>
             <button
               type="button"
               onClick={switchLang}
@@ -282,8 +280,21 @@ export default function USHubClient({ initialLang = 'ko', initialTab = 'forecast
 
         {tab === 'forecast' && (
           <div className="mt-6">
-            {/* Election results tracker — leads the board now that voting is over */}
-            <LiveTracker lang={lang} races={trackerRaces} daysLeft={daysLeft} onFeed={setFeedAt} />
+            {/* Final called results — leads the board now that every race is called */}
+            <FinalResults
+              lang={lang}
+              forecast={{
+                senateExpected: senate.expectedDemSeats,
+                senateLo: senate.seatBand.p10,
+                senateHi: senate.seatBand.p90,
+                houseExpected: house.expectedDemSeats,
+                houseLo: house.seatBand.p10,
+                houseHi: house.seatBand.p90,
+              }}
+            />
+
+            {/* Election results tracker — per-race counts (Nov 20 interim snapshot) */}
+            <LiveTracker lang={lang} races={trackerRaces} daysLeft={daysLeft} />
 
             {/* Turnout — verified Nov 13: second-highest midterm rate since 1914 */}
             <p className="mt-4 rounded-xl border border-white/10 bg-white/5 p-4 text-sm text-neutral-300">

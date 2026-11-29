@@ -6,8 +6,8 @@ const S = {
   sample: { ko: '샘플 데이터', en: 'Sample data' },
   title: { ko: '미국 중간선거 결과 2026', en: 'US Midterm Results 2026' },
   subtitle: {
-    ko: '선거일 2026년 11월 3일 · 인증 전 잠정치, 인증되는 대로 교체',
-    en: 'Election Day November 3, 2026 · Interim counts until certification',
+    ko: '선거일 2026년 11월 3일 · 최종 판정 결과 (AP·NYT, 11월 28일 기준) · 일부 경주는 인증·재검표 진행 중',
+    en: 'Election Day November 3, 2026 · Final called results (AP/NYT, as of Nov 28) · Some races still in certification or recount',
   },
   runId: { ko: '예측 run ID', en: 'Forecast run ID' },
   staleFresh: { ko: '입력 {d}일 경과', en: 'Inputs {d} days old' },
@@ -183,17 +183,17 @@ const S = {
   compDist: { ko: '경합 지역구 조사 ({n}곳)', en: 'Competitive-district polls ({n})' },
   houseSim: { ko: '435 지역구 시뮬레이션', en: '435-district simulation' },
   houseNote: {
-    ko: '435개 지역구 각각에 2024 대선 결과 기반 베이스라인 + 제너럴밸럿(D+8.1) uniform swing을 적용했습니다. 지역구별 여론조사는 아직 없어 σ=5.5 일괄 적용.',
-    en: 'Each of the 435 districts uses a 2024 presidential baseline plus the generic ballot (D+8.1) uniform swing. District polls are not ingested yet, so σ=5.5 for all districts.',
+    ko: '435개 지역구 각각에 2024 대선 결과 기반 베이스라인 + 제너럴밸럿(D+8.2) uniform swing을 적용했습니다. 지역구별 여론조사는 아직 없어 σ=5.5 일괄 적용.',
+    en: 'Each of the 435 districts uses a 2024 presidential baseline plus the generic ballot (D+8.2) uniform swing. District polls are not ingested yet, so σ=5.5 for all districts.',
   },
-  liveTitle: { ko: '개표일 실시간 트래커', en: 'Election-night tracker' },
+  liveTitle: { ko: '상원 경합주 개표 결과', en: 'Senate battleground results' },
   livePre: {
-    ko: '개표 전입니다. 결과가 나오기 전에는 확률과 불확실성 범위만 표시합니다. 선거 당일 개표가 시작되면 이 자리에 확정 의석과 개표율이 표시됩니다.',
-    en: 'Counting has not started. Until results arrive the board shows only probabilities and uncertainty ranges. On election night this panel shows called seats and percent reporting.',
+    ko: '개표가 끝났습니다. 아래 표는 13개 상원 경합주의 개표 결과이며, 최종 판정 총합은 위 최종 결과 섹션을 보세요.',
+    en: 'Counting is over. The table below shows the results of the 13 tracked Senate races; the called totals are in the Final results section above.',
   },
   liveWindow: {
-    ko: '운영 기간: {start} ~ {end} (선거 전날부터 선거 후 일주일, 미 동부 기준). 기간 중 1분마다 갱신합니다.',
-    en: 'Runs {start} to {end} (the day before Election Day through one week after, ET). Refreshes every minute in that window.',
+    ko: '운영 기간: {start} ~ {end} (선거 전날부터 선거 후 일주일, 미 동부 기준). 피드는 11월 20일 최종 상태로 고정돼 있습니다.',
+    en: 'Ran {start} to {end} (the day before Election Day through one week after, ET). The feed is frozen at its final Nov 20 state.',
   },
   liveCalledRule: {
     ko: '개표 수치는 각 주 선거관리 당국의 공식 결과 또는 AP 잠정 집계(개표 출처란에 표기)를 씁니다. 확정 표시는 AP가 승자를 판정한 경주에만 붙이며(출처 표기), 개표율이나 표 차이만으로는 확정으로 표시하지 않습니다.',
@@ -252,15 +252,15 @@ const S = {
       '이 보드는 특정 후보나 정당을 지지하지 않으며, 정보 제공만을 목적으로 합니다.',
       '모든 숫자에는 출처가 붙습니다. 여론조사 평균은 공개 집계 기준이고, 확률은 run ID로 재현할 수 있습니다.',
       '확률은 결과가 아닙니다. 60% 우세 후보도 열 번 중 네 번은 집니다.',
-      '결과 발표 전에는 미래 데이터를 쓰지 않고, 확률과 불확실성 범위로만 표시합니다.',
-      '첫 선거 사이클의 모델은 베타입니다. 선거가 끝난 뒤 실제 결과로 검증해 공개합니다.',
+      '결과 발표 전에는 미래 데이터를 쓰지 않고 확률과 불확실성 범위로만 표시했습니다. 결과가 나온 뒤에는 실제 의석을 표시합니다.',
+      '첫 선거 사이클의 모델은 베타입니다. 선거가 끝난 뒤 실제 결과로 검증했습니다 — 예측 대 실제 비교는 위 최종 결과 섹션을 보세요.',
     ],
     en: [
       'This board supports no candidate or party; its purpose is information only.',
       'Every number carries a source. Polling averages come from public aggregates; probabilities are reproducible from the run ID.',
       'Probabilities are not results. A 60% favorite loses four times in ten.',
-      'No future data is used. Before results, the board shows only probabilities and uncertainty ranges.',
-      'The model is in beta for its first cycle and will be scored against actual results after the election.',
+      'No future data was used. Before results, the board showed only probabilities and uncertainty ranges. Once results arrived, it shows actual seats.',
+      'The model is in beta for its first cycle and has been scored against actual results — see the forecast-vs-actual comparison in the Final results section above.',
     ],
   },
   assumptions: { ko: '모델 가정', en: 'Model assumptions' },
@@ -299,6 +299,62 @@ const S = {
   ratingLeansR: { ko: '공화 우세', en: 'Leans R' },
   ratingTossUp: { ko: '경합', en: 'Toss Up' },
   langSwitch: { ko: 'English', en: '한국어' },
+  // Final results (called, as of Nov 28, 2026) — verified against AP/NYT/state sources.
+  finalTitle: { ko: '최종 결과', en: 'Final results' },
+  finalAsOf: { ko: '2026년 11월 28일 기준 · AP·NYT 판정', en: 'As of November 28, 2026 · AP and NYT calls' },
+  finalNote: {
+    ko: '하원 3석은 아직 미확정이라 최종 의석은 더 늘어날 수 있습니다. 개표 수치는 인증 전 잠정치이며, 인증되는 대로 교체합니다.',
+    en: 'Three House seats are still uncalled, so the final total can still rise. Vote counts are interim until certification and will be replaced as states certify.',
+  },
+  finalSenateLabel: { ko: '상원', en: 'Senate' },
+  finalHouseLabel: { ko: '하원', en: 'House' },
+  finalGovLabel: { ko: '주지사', en: 'Governors' },
+  finalMin: { ko: '최소', en: 'min.' },
+  finalSenateSub: {
+    ko: '무소속 2명 포함 · 35석 중 민주당 22석 · 뒤집은 의석 9석',
+    en: 'Includes 2 independents caucusing with Democrats · Democrats won 22 of 35 seats · 9 seats flipped',
+  },
+  finalSenateFlips: {
+    ko: '뒤집힌 주: 텍사스(탈라리코) · 아이오와(투렉) · 캔자스(해밀턴) · 메인(잭슨) · 미시시피(콜롬) · 노스캐롤라이나(쿠퍼) · 오하이오(브라운) · 사우스캐롤라이나(앤드루스) · 알래스카(펠톨라, 11월 17일 판정·11월 23일 인증)',
+    en: 'Flipped: Texas (Talarico) · Iowa (Turek) · Kansas (Hamilton) · Maine (Jackson) · Mississippi (Colom) · North Carolina (Cooper) · Ohio (Brown) · South Carolina (Andrews) · Alaska (Peltola, called Nov 17, certified Nov 23)',
+  },
+  finalHouseSub: {
+    ko: '순증 45석 · 1990년 이후 최대 (1990년 267석)',
+    en: 'Net gain of 45 seats · largest since 1990 (267 seats in 1990)',
+  },
+  finalHouseTN: {
+    ko: '259석째: 테네시 4선거구 브로더릭, 11월 24일 판정, 400표 미만 차이',
+    en: 'Seat 259: Tennessee 4th, Broderick, called Nov 24, by fewer than 400 votes',
+  },
+  finalHouseUncalled: {
+    ko: '미확정 3석: 미네소타 1선거구(존슨, 324표 차 — 11월 30일부터 재검표) · 루이지애나 5선거구(결선 12월 12일) · 루이지애나 6선거구(결선 12월 12일)',
+    en: 'Uncalled (3): Minnesota 1st (Johnson, +324 votes — hand recount from Nov 30) · Louisiana 5th (runoff Dec 12) · Louisiana 6th (runoff Dec 12)',
+  },
+  finalGovSub: {
+    ko: '36개 주 중 민주당 24곳 승리 · 2010년 이후 첫 민주당 다수',
+    en: 'Democrats won 24 of 36 races · first Democratic majority since 2010',
+  },
+  finalGovFlips: {
+    ko: '뒤집힌 주: 알래스카(크라이스-톰킨스) · 조지아(랜스 보텀스) · 아이오와(샌드) · 네바다(포드) · 오하이오(액턴) · 텍사스(히노호사)',
+    en: 'Flipped: Alaska (Kreiss-Tomkins) · Georgia (Lance Bottoms) · Iowa (Sand) · Nevada (Ford) · Ohio (Acton) · Texas (Hinojosa)',
+  },
+  finalVsTitle: { ko: '예측 대 실제', en: 'Forecast vs. actual' },
+  finalVsColForecast: { ko: '선거 전 예측 (80% 범위)', en: 'Pre-election forecast (80% range)' },
+  finalVsColActual: { ko: '실제 결과', en: 'Actual result' },
+  finalVsColVerdict: { ko: '판정', en: 'Verdict' },
+  finalVsSenate: { ko: '범위 밖 (+2석)', en: 'Outside the band (+2 seats)' },
+  finalVsHouse: { ko: '범위 밖 (+1석 이상)', en: 'Outside the band (+1 or more)' },
+  finalVsNote: {
+    ko: '방향은 맞혔고 규모는 과소평가했습니다. 전국적으로 함께 움직이는 파도(상관오차)가 모델의 전국 오차보다 컸고, 비경합주로 본 미시시피·사우스캐롤라이나가 뒤집혔습니다.',
+    en: 'The direction was right; the size was underestimated. The nationwide wave that moved races together (correlated error) was larger than the model’s national error, and Mississippi and South Carolina — treated as non-battlegrounds — flipped.',
+  },
+  finalSources: { ko: '출처:', en: 'Sources:' },
+  finalStandalone: { ko: '최종 결과만 따로 보기 →', en: 'View the final results on their own page →' },
+  finalBackLink: { ko: '← 결과 보드로 돌아가기', en: '← Back to the results board' },
+  liveInterim: {
+    ko: '아래 개표 수치는 11월 20일 기준 잠정치(인증 대기)입니다. 최종 판정 총합은 위 최종 결과 섹션을 보세요.',
+    en: 'The counts below are the Nov 20 interim snapshot (certification pending). The called totals are in the Final results section above.',
+  },
 } as const;
 
 type Key = keyof typeof S;
