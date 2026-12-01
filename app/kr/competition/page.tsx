@@ -20,8 +20,8 @@ const TITLE: Record<Lang, string> = {
   en: '18th–21st Presidential Election Data Analysis Competition — Electoral Insights Hub',
 };
 const DESCRIPTION: Record<Lang, string> = {
-  ko: '18대(2012)–21대(2025) 대통령선거 데이터를 같은 공개 자료로 분석하고 원본으로 검증하는 데이터 분석 컴피티션. 상금 $1,000(1등) + 차순위 in-kind (OhMyCode LLC 제공). 접수 중.',
-  en: 'A data analysis competition over the 18th (2012)–21st (2025) Korean presidential election data: analyze from the same public materials and verify every figure against the originals. Prizes: $1,000 (first place) + in-kind prizes for runners-up (provided by OhMyCode LLC). Accepting entries.',
+  ko: '18대(2012)–21대(2025) 대통령선거 데이터를 같은 공개 자료로 분석하고 원본으로 검증하는 데이터 분석 컴피티션. 상금 1등 $1,000 + 2~3등 Hub Contributor 6개월(클라우드·Gemini·Antigravity Pro). 접수 중.',
+  en: 'A data analysis competition over the 18th (2012)–21st (2025) Korean presidential election data: analyze from the same public materials and verify every figure against the originals. Prizes: $1,000 (first place) + Hub Contributor for 6 months for 2nd–3rd place (cloud, Gemini, Antigravity Pro). Accepting entries.',
 };
 
 const S = {
@@ -113,8 +113,8 @@ const TOPICS: Record<Lang, string[]> = {
   ],
 };
 const PRIZES: Record<Lang, string[]> = {
-  ko: ['현금 상금: $1,000 (1등)', 'In-kind: 차순위 수상, OhMyCode LLC 제공 (내역 추후 공지)'],
-  en: ['Cash prize: $1,000 (first place)', 'In-kind prizes for runners-up, provided by OhMyCode LLC (details to be announced)'],
+  ko: ['현금 상금: $1,000 (1등)', 'Hub Contributor 6개월 (2~3등): 샌드박스 클라우드 크레딧 1인 $100 + Google AI Pro 6개월 + 수상작 Hub 게재'],
+  en: ['Cash prize: $1,000 (first place)', 'Hub Contributor for 6 months (2nd–3rd place): sandbox cloud credits ($100 cap each) + Google AI Pro for 6 months + winning work published on the Hub'],
 };
 
 // Roadmap phases in order. Deadline (Dec 31, 2026) and winners
@@ -173,8 +173,8 @@ const ROADMAP: RoadmapPhase[] = [
   {
     title: { ko: '6. 결과 발표 및 시상', en: '6. Winners announced' },
     desc: {
-      ko: '수상작 발표, 현금 $1,000 및 in-kind contribution 시상.',
-      en: 'Winning entries announced; $1,000 cash and in-kind prizes awarded.',
+      ko: '수상작 발표, 현금 $1,000 및 Hub Contributor 6개월(2~3등) 시상.',
+      en: 'Winning entries announced; $1,000 cash and Hub Contributor for 6 months (2nd–3rd place) awarded.',
     },
     now: false,
     date: { ko: '2027년 1월 15일(금)', en: 'Jan 15, 2027 (Fri)' },

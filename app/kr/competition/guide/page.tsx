@@ -244,8 +244,9 @@ export default async function CompetitionGuidePage({
             <ul className="mt-2 list-disc space-y-1 pl-5 text-neutral-300">
               <li>현금 상금: 1등 $1,000.</li>
               <li>
-                차순위 수상자에게는 OhMyCode LLC가 제공하는 in-kind 상품. 상세 내용은 추후
-                공지합니다.
+                2~3등: Hub Contributor 6개월 — 별도 샌드박스 클라우드 프로젝트 접근(1인 $100
+                상한, Gemini API 사용 가능), Google AI Pro 6개월(Antigravity Pro + Gemini
+                앱), 수상작 Hub 게재. 최소 권한으로 부여하며 기간 종료 시 접근을 회수합니다.
               </li>
             </ul>
             <h3 className="mt-6 font-semibold">3.10 실격</h3>
@@ -547,7 +548,7 @@ export default async function CompetitionGuidePage({
         <h3 className="mt-6 font-semibold">3.9 Prizes</h3>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-neutral-300">
           <li>Cash prize: $1,000 to the first-place entry.</li>
-          <li>In-kind prizes for runners-up, provided by OhMyCode LLC. Details to be announced.</li>
+          <li>2nd–3rd place: Hub Contributor for 6 months — access to a separate sandbox cloud project ($100 cap each; Gemini API available), Google AI Pro for 6 months (Antigravity Pro + Gemini app), and winning work published on the Hub. Access is least-privilege and revoked at the end of the term.</li>
         </ul>
         <h3 className="mt-6 font-semibold">3.10 Disqualification</h3>
         <p className="mt-2 leading-relaxed text-neutral-300">
