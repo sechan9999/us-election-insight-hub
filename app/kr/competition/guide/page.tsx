@@ -28,15 +28,41 @@ export async function generateMetadata({
     lang === 'ko'
       ? '참가자 가이드 (공식 규칙) — 18–21대 대선 데이터 분석 컴피티션'
       : 'Participant Guide (Official Rules) — 18th–21st Presidential Election Data Analysis Competition';
+  const description =
+    lang === 'ko'
+      ? '18–21대 대선 데이터 분석 컴피티션 공식 규칙: 일정, 규칙, 기술 자료, 문제, 심사 정보.'
+      : 'Official rules for the 18th–21st Presidential Election Data Analysis Competition: schedule, rules, technical resources, problem statements, and judging.';
+  const canonical =
+    lang === 'ko'
+      ? 'https://app.ohmycodellc.com/kr/competition/guide'
+      : 'https://app.ohmycodellc.com/en/competition/guide';
   return {
     metadataBase: new URL('https://app.ohmycodellc.com'),
     title,
-    description:
-      lang === 'ko'
-        ? '18–21대 대선 데이터 분석 컴피티션 공식 규칙: 일정, 규칙, 기술 자료, 문제, 심사 정보.'
-        : 'Official rules for the 18th–21st Presidential Election Data Analysis Competition: schedule, rules, technical resources, problem statements, and judging.',
-    openGraph: { title, type: 'website', locale: lang === 'ko' ? 'ko_KR' : 'en_US' },
-    twitter: { card: 'summary', title },
+    description,
+    alternates: {
+      canonical,
+      languages: {
+        ko: 'https://app.ohmycodellc.com/kr/competition/guide',
+        en: 'https://app.ohmycodellc.com/en/competition/guide',
+      },
+    },
+    openGraph: {
+      title,
+      description,
+      type: 'website',
+      locale: lang === 'ko' ? 'ko_KR' : 'en_US',
+      url: canonical,
+      images: [
+        {
+          url: '/og/competition.png',
+          width: 1200,
+          height: 600,
+          alt: '18th–21st Presidential Election Data Analysis Competition — Verify with the Originals',
+        },
+      ],
+    },
+    twitter: { card: 'summary_large_image', title, description, images: ['/og/competition.png'] },
   };
 }
 

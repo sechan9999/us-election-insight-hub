@@ -19,3 +19,5 @@ User-agent: Discordbot
 Allow: /
 User-agent: *
 Disallow: /
+
+Sitemap: https://app.ohmycodellc.com/sitemap.xml

@@ -256,17 +256,42 @@ export async function generateMetadata({
   searchParams: Promise<SearchParams>;
 }): Promise<Metadata> {
   const lang = langFrom(await searchParams);
+  const canonical =
+    lang === 'ko'
+      ? 'https://app.ohmycodellc.com/kr/competition'
+      : 'https://app.ohmycodellc.com/en/competition';
   return {
     metadataBase: new URL('https://app.ohmycodellc.com'),
     title: TITLE[lang],
     description: DESCRIPTION[lang],
+    alternates: {
+      canonical,
+      languages: {
+        ko: 'https://app.ohmycodellc.com/kr/competition',
+        en: 'https://app.ohmycodellc.com/en/competition',
+      },
+    },
     openGraph: {
       title: TITLE[lang],
       description: DESCRIPTION[lang],
       type: 'website',
       locale: lang === 'ko' ? 'ko_KR' : 'en_US',
+      url: canonical,
+      images: [
+        {
+          url: '/og/competition.png',
+          width: 1200,
+          height: 600,
+          alt: '18th–21st Presidential Election Data Analysis Competition — Verify with the Originals',
+        },
+      ],
     },
-    twitter: { card: 'summary', title: TITLE[lang], description: DESCRIPTION[lang] },
+    twitter: {
+      card: 'summary_large_image',
+      title: TITLE[lang],
+      description: DESCRIPTION[lang],
+      images: ['/og/competition.png'],
+    },
   };
 }
 
