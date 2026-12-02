@@ -598,6 +598,43 @@ export default function KangSejinArticlePage() {
         하나하나 검증하는 과정을 지속해야 할 것으로 여겨진다.
       </p>
 
+      <h2 className="mt-10 text-xl font-bold">관련 글</h2>
+      <div className="mt-3 rounded-xl border border-white/10 bg-white/5 p-4">
+        <p className="font-semibold text-neutral-100">
+          이슈진단(162) 2012년 대통령선거에서 광학식투표분류에 따른 후보자간
+          상대적 불균등성 규명
+        </p>
+        <p className="mt-2 text-sm leading-relaxed text-neutral-300">
+          강세진 연구위원이 전희경 외의 MPSA 2017 논문 발췌문을 번역하고
+          주석을 단 글입니다. K값의 정의와 이론적 분포, 구리시 사례와 전국
+          모형(K=1.5), 시뮬레이션을 다루며, 선관위의 연령 설명을 직접 검증한
+          역주6(노인인구 비율과 무관하게 K≈1.5)을 포함합니다.
+        </p>
+        <p className="mt-2 text-sm">
+          <a
+            href="https://saesayon.org/2017/04/29/20846/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-blue-300 hover:underline"
+          >
+            새사연 원문 →
+          </a>
+          {' | '}
+          <a
+            href="https://saesayon.org/wp-content/uploads/2017/04/issue162.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-blue-300 hover:underline"
+          >
+            전문 PDF →
+          </a>
+        </p>
+        <p className="mt-2 text-xs leading-relaxed text-neutral-500">
+          이 글에 실린 논문 저자 표기는 OuJoon Kim으로 되어 있으나, 제1저자인
+          전희경의 확인에 따르면 4저자는 김어준입니다.
+        </p>
+      </div>
+
       <p className="mt-10 border-t border-white/10 pt-4 text-xs leading-relaxed text-neutral-500">
         〈표와 그림의 출처〉 영화 ‘더 플랜’
         <br />
