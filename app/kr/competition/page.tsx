@@ -80,6 +80,7 @@ const S = {
     en: 'Rules are published and entries are open. Submission deadline (December 31, 2026) and winners announcement (January 15, 2027) are confirmed.',
   },
   roadmapNow: { ko: '진행 중', en: 'In progress' },
+  roadmapDone: { ko: '완료', en: 'Done' },
   roadmapTbd: { ko: '추후 공지', en: 'TBD' },
   applyHeading: { ko: '참가 신청 — 접수 중', en: 'Apply — entries open' },
   applyBody: {
@@ -125,11 +126,13 @@ const PRIZES: Record<Lang, string[]> = {
 // Roadmap phases in order. Deadline (Dec 31, 2026) and winners
 // announcement (Jan 15, 2027) are confirmed (HK 2026-11-03); rules were
 // published 2026-11-03 (Participant Guide) and entries are open.
-// Phases 1–3 are current/done; phases 4–6 carry their dates.
+// Phases 1–2 are done (HK 2026-12-01); phase 3 (entries open) is the
+// current one; phases 4–6 carry their dates.
 type RoadmapPhase = {
   title: { ko: string; en: string };
   desc: { ko: string; en: string };
   now: boolean;
+  done?: boolean;
   date?: { ko: string; en: string };
 };
 const ROADMAP: RoadmapPhase[] = [
@@ -139,7 +142,8 @@ const ROADMAP: RoadmapPhase[] = [
       ko: '컴피티션 안내 페이지 공개, 18–21대 아카이브 전면 공개, 주제와 상금 발표.',
       en: 'Announcement page live, 18th–21st archives published in full, topics and prizes announced.',
     },
-    now: true,
+    now: false,
+    done: true,
   },
   {
     title: { ko: '2. 참가 안내 공지', en: '2. Rules announcement' },
@@ -147,7 +151,8 @@ const ROADMAP: RoadmapPhase[] = [
       ko: '참가자 가이드(공식 규칙) 공지 완료 — 참가 자격, 제출 방식, 심사 기준, 상금 배분 포함.',
       en: 'Participant Guide (official rules) published — eligibility, submission method, judging criteria, and prize split included.',
     },
-    now: true,
+    now: false,
+    done: true,
   },
   {
     title: { ko: '3. 접수 시작', en: '3. Entries open' },
@@ -455,7 +460,13 @@ export default async function CompetitionPage({
                       : 'rounded bg-white/10 px-2 py-0.5 text-xs text-neutral-400'
                   }
                 >
-                  {ph.now ? tr(lang, 'roadmapNow') : ph.date ? ph.date[lang] : tr(lang, 'roadmapTbd')}
+                  {ph.done
+                    ? tr(lang, 'roadmapDone')
+                    : ph.now
+                      ? tr(lang, 'roadmapNow')
+                      : ph.date
+                        ? ph.date[lang]
+                        : tr(lang, 'roadmapTbd')}
                 </span>
               </div>
               <p className="mt-1 text-sm text-neutral-400">{ph.desc[lang]}</p>
@@ -467,6 +478,14 @@ export default async function CompetitionPage({
         <p className="mt-2 leading-relaxed text-neutral-300">{tr(lang, 'organizerBody')}</p>
         <p className="mt-2 flex items-center gap-2 leading-relaxed text-neutral-300">
           {tr(lang, 'sponsor')}
+          <a
+            href="https://jnctv.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-blue-300 hover:underline"
+          >
+            JNC TV
+          </a>
           <a href="https://jnctv.com/" target="_blank" rel="noopener noreferrer">
             <img src="/jnctv-logo.png" alt="JNC TV" className="h-8 w-auto" />
           </a>

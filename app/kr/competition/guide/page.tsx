@@ -142,6 +142,14 @@ export default async function CompetitionGuidePage({
             </p>
             <p className="mt-3 flex items-center gap-2 leading-relaxed text-neutral-300">
               후원:
+              <a
+                href="https://jnctv.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-blue-300 hover:underline"
+              >
+                JNC TV
+              </a>
               <a href="https://jnctv.com/" target="_blank" rel="noopener noreferrer">
                 <img src="/jnctv-logo.png" alt="JNC TV" className="h-8 w-auto" />
               </a>
@@ -444,6 +452,14 @@ export default async function CompetitionGuidePage({
         </p>
         <p className="mt-3 flex items-center gap-2 leading-relaxed text-neutral-300">
           Sponsor:
+          <a
+            href="https://jnctv.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-blue-300 hover:underline"
+          >
+            JNC TV
+          </a>
           <a href="https://jnctv.com/" target="_blank" rel="noopener noreferrer">
             <img src="/jnctv-logo.png" alt="JNC TV" className="h-8 w-auto" />
           </a>
