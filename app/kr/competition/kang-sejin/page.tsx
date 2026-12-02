@@ -637,8 +637,7 @@ export default function KangSejinArticlePage() {
           </a>
         </p>
         <p className="mt-2 text-xs leading-relaxed text-neutral-500">
-          이 글에 실린 논문 저자 표기는 OuJoon Kim으로 되어 있습니다. OuJoon Kim은
-          4저자 김어준의 영문 이름입니다.
+          OuJoon Kim은 4저자 김어준의 영문 이름입니다.
         </p>
       </div>
 
