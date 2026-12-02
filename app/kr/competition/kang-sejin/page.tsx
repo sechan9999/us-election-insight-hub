@@ -19,9 +19,9 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL('https://app.ohmycodellc.com'),
     title:
-      '강세진, 「The Plan : 민주주의 깨트리기」 — 새사연 이슈진단 160호 (재게시)',
+      '강세진 연구위원, 「The Plan : 민주주의 깨트리기」 — 새사연 이슈진단 160호 (재게시)',
     description:
-      '저자의 동의를 받아 재게시합니다. 새로운 사회를 여는 연구원 이슈진단 160호(2017.4.18)에 처음 발표된 강세진의 글 전문.',
+      '저자의 동의를 받아 재게시합니다. 새로운 사회를 여는 연구원 이슈진단 160호(2017.4.18)에 처음 발표된 강세진 연구위원의 글 전문.',
     alternates: {
       canonical: 'https://app.ohmycodellc.com/kr/competition/kang-sejin',
       languages: {
@@ -64,11 +64,12 @@ export default function KangSejinArticlePage() {
       <div className="mt-6 rounded-xl border border-amber-400/30 bg-amber-400/5 p-4 text-sm leading-relaxed text-neutral-300">
         <p>
           <strong className="text-neutral-100">재게시.</strong> 이 글은 저자
-          강세진의 동의를 받아 새로운 사회를 여는 연구원에 처음 발표된 원문을
-          재게시합니다. 저자명, 최초 발행처, 새사연 원문 링크를 함께 밝힙니다.
+          강세진 연구위원의 동의를 받아 새로운 사회를 여는 연구원에 처음
+          발표된 원문을 재게시합니다. 저자명, 최초 발행처, 새사연 원문 링크를
+          함께 밝힙니다.
         </p>
         <ul className="mt-2 list-disc space-y-1 pl-5">
-          <li>저자: 강세진 (2017년 당시 새사연 이사)</li>
+          <li>저자: 강세진 연구위원 (2017년 당시 새사연 이사)</li>
           <li>
             최초 발행처: 새로운 사회를 여는 연구원, 이슈진단 160호, 2017년
             4월 18일
@@ -97,7 +98,7 @@ export default function KangSejinArticlePage() {
           </li>
         </ul>
         <p className="mt-2 text-neutral-400">
-          이 글은 2017년에 발표된 강세진의 글입니다. 컴피티션의 주제는 이 글의
+          이 글은 2017년에 발표된 강세진 연구위원의 글입니다. 컴피티션의 주제는 이 글의
           해석이 아니라, 원본 자료로 직접 계산하고 검증하는 것입니다.
         </p>
       </div>
@@ -106,7 +107,7 @@ export default function KangSejinArticlePage() {
         이슈진단(160) The Plan : 민주주의 깨트리기
       </h1>
       <p className="mt-2 text-sm text-neutral-400">
-        강세진 | 2017년 4월 18일 | 새로운 사회를 여는 연구원
+        강세진 연구위원 | 2017년 4월 18일 | 새로운 사회를 여는 연구원
       </p>
 
       <p className="mt-6 leading-relaxed text-neutral-300">
@@ -600,7 +601,7 @@ export default function KangSejinArticlePage() {
       <p className="mt-10 border-t border-white/10 pt-4 text-xs leading-relaxed text-neutral-500">
         〈표와 그림의 출처〉 영화 ‘더 플랜’
         <br />
-        저자 강세진 | 최초 발행: 새로운 사회를 여는 연구원, 이슈진단 160호,
+        저자 강세진 연구위원 | 최초 발행: 새로운 사회를 여는 연구원, 이슈진단 160호,
         2017년 4월 18일 |{' '}
         <a
           href={ORIGINAL_URL}

@@ -71,8 +71,8 @@ const S = {
   },
   judgesHeading: { ko: '심사위원', en: 'Judging panel' },
   judgesBody: {
-    ko: '온라인 심사위원으로 강세진(새로운 사회를 여는 연구원)이 참여합니다. 심사 기준표와 출품작을 미리 공유받아 온라인으로 심사합니다. 심사위원단은 주최 측과 초빙 전문가로 구성되며, 추가 위원은 확정되는 대로 공지합니다.',
-    en: 'Sejin Kang (Saesayon Institute for New Society) serves as an online judge. He will receive the judging rubric and the entries in advance and judge online. The panel is the organizer plus invited experts; additional judges will be announced as confirmed.',
+    ko: '온라인 심사위원으로 강세진 연구위원(새로운 사회를 여는 연구원)이 참여합니다. 심사 기준표와 출품작을 미리 공유받아 온라인으로 심사합니다. 심사위원단은 주최 측과 초빙 전문가로 구성되며, 추가 위원은 확정되는 대로 공지합니다.',
+    en: 'Sejin Kang, Research Fellow at the Saesayon Institute for New Society, serves as an online judge. He will receive the judging rubric and the entries in advance and judge online. The panel is the organizer plus invited experts; additional judges will be announced as confirmed.',
   },
   roadmapHeading: { ko: '로드맵', en: 'Roadmap' },
   roadmapIntro: {
@@ -435,8 +435,8 @@ export default async function CompetitionPage({
             className="font-medium text-blue-300 hover:underline"
           >
             {lang === 'ko'
-              ? '강세진, 「The Plan : 민주주의 깨트리기」(새사연 이슈진단 160호, 2017) — 원문 재게시 →'
-              : 'Sejin Kang, “The Plan : 민주주의 깨트리기” (Saesayon Issue Briefing 160, 2017) — republished →'}
+              ? '강세진 연구위원, 「The Plan : 민주주의 깨트리기」(새사연 이슈진단 160호, 2017) — 원문 재게시 →'
+              : 'Sejin Kang, Research Fellow, “The Plan : 민주주의 깨트리기” (Saesayon Issue Briefing 160, 2017) — republished →'}
           </a>
         </p>
 
