@@ -281,7 +281,7 @@ M2로 분류되었던 투표지만 고려해보자. 투표지가 충분히 공�
 Pr(U<sub>P</sub>)=Pr(U<sub>M</sub>)이라 쓸 수 있다. 또한 두 후보의
 총득표를 각각 P=P1+P2, M=M1+M2이라 할 수 있다. 각 유효표는
 독립적으로(서로 관계없이) 분류되거나 미분류될 것이므로, P1, P2, M1,
-M2 모두 다음과 같은 이항분포{역주1}를 따른다고 할 수 있다.
+M2 모두 다음과 같은 이항분포(역주1)를 따른다고 할 수 있다.
 </p>
 <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-neutral-300">
 <li>
