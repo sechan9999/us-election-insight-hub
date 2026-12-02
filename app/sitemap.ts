@@ -10,6 +10,8 @@ const PAGES = [
   { path: '/en/competition/guide', changeFrequency: 'weekly', priority: 0.8 },
   { path: '/kr/competition/kang-sejin', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/en/competition/kang-sejin', changeFrequency: 'monthly', priority: 0.7 },
+  { path: '/kr/competition/kang-sejin-162', changeFrequency: 'monthly', priority: 0.7 },
+  { path: '/en/competition/kang-sejin-162', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/kr', changeFrequency: 'weekly', priority: 0.8 },
   { path: '/kr/agent', changeFrequency: 'weekly', priority: 0.7 },
   { path: '/us', changeFrequency: 'weekly', priority: 0.7 },

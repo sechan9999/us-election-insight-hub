@@ -612,6 +612,13 @@ export default function KangSejinArticlePage() {
         </p>
         <p className="mt-2 text-sm">
           <a
+            href="/kr/competition/kang-sejin-162"
+            className="font-medium text-blue-300 hover:underline"
+          >
+            이 사이트에 재게시한 전문 →
+          </a>
+          {' | '}
+          <a
             href="https://saesayon.org/2017/04/29/20846/"
             target="_blank"
             rel="noopener noreferrer"
