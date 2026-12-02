@@ -1,4 +1,4 @@
-// Republished on the competition site.
+// Republished with the author's permission.
 // 강세진, 「2012년 대통령선거에서 광학식투표분류에 따른 후보자간 상대적 불균등성 규명」
 // 새로운 사회를 여는 연구원 이슈진단 162호, 2017년 4월 29일.
 // Original article: https://saesayon.org/2017/04/29/20846/
@@ -23,7 +23,7 @@ metadataBase: new URL('https://app.ohmycodellc.com'),
 title:
 '강세진 연구위원, 「2012년 대통령선거에서 광학식투표분류에 따른 후보자간 상대적 불균등성 규명」 — 새사연 이슈진단 162호 (재게시)',
 description:
-'새로운 사회를 여는 연구원 이슈진단 162호(2017.4.29)에 처음 발표된 글 전문. 강세진 연구위원이 MPSA 2017 논문 발췌문을 번역하고 주석을 단 것입니다.',
+'저자의 동의를 받아 재게시합니다. 새로운 사회를 여는 연구원 이슈진단 162호(2017.4.29)에 처음 발표된 글 전문. 강세진 연구위원이 MPSA 2017 논문 발췌문을 번역하고 주석을 단 것입니다.',
 alternates: {
 canonical:
 'https://app.ohmycodellc.com/kr/competition/kang-sejin-162',
@@ -91,9 +91,10 @@ className="font-medium text-blue-300 hover:underline"
 
 <div className="mt-6 rounded-xl border border-amber-400/30 bg-amber-400/5 p-4 text-sm leading-relaxed text-neutral-300">
 <p>
-<strong className="text-neutral-100">재게시.</strong> 이 글은 새로운
-사회를 여는 연구원 이슈진단 162호(2017.4.29)에 처음 발표된 원문을
-재게시합니다. 저자명, 최초 발행처, 새사연 원문 링크를 함께 밝힙니다.
+<strong className="text-neutral-100">재게시.</strong> 이 글은 저자
+강세진 연구위원의 동의를 받아 새로운 사회를 여는 연구원 이슈진단
+162호(2017.4.29)에 처음 발표된 원문을 재게시합니다. 저자명, 최초 발행처,
+새사연 원문 링크를 함께 밝힙니다.
 </p>
 <ul className="mt-2 list-disc space-y-1 pl-5">
 <li>저자: 강세진 연구위원 (2017년 당시 새사연 이사)</li>
