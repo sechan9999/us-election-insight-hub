@@ -69,6 +69,11 @@ const S = {
     ko: '접수 중입니다. 참가 신청 폼으로 제출하며, 마감은 2026년 12월 31일, 결과 발표는 2027년 1월 15일입니다. 참가 자격, 제출 방식, 심사 기준은 참가자 가이드(공식 규칙)에 공지되어 있습니다.',
     en: 'Entries are open now via the entry form. Submission deadline is December 31, 2026, and winners will be announced January 15, 2027. Eligibility, submission method, and judging criteria are published in the Participant Guide (official rules).',
   },
+  judgesHeading: { ko: '심사위원', en: 'Judging panel' },
+  judgesBody: {
+    ko: '온라인 심사위원으로 강세진(새로운 사회를 여는 연구원)이 참여합니다. 심사 기준표와 출품작을 미리 공유받아 온라인으로 심사합니다. 심사위원단은 주최 측과 초빙 전문가로 구성되며, 추가 위원은 확정되는 대로 공지합니다.',
+    en: 'Sejin Kang (Saesayon Institute for New Society) serves as an online judge. He will receive the judging rubric and the entries in advance and judge online. The panel is the organizer plus invited experts; additional judges will be announced as confirmed.',
+  },
   roadmapHeading: { ko: '로드맵', en: 'Roadmap' },
   roadmapIntro: {
     ko: '규칙이 공지되었고 접수 중입니다. 접수 마감(2026년 12월 31일)과 결과 발표(2027년 1월 15일)는 확정되었습니다.',
@@ -417,6 +422,23 @@ export default async function CompetitionPage({
 
         <h2 className="mt-10 text-xl font-bold">{tr(lang, 'scheduleHeading')}</h2>
         <p className="mt-2 leading-relaxed text-neutral-300">{tr(lang, 'scheduleBody')}</p>
+
+        <h2 className="mt-10 text-xl font-bold">{tr(lang, 'judgesHeading')}</h2>
+        <p className="mt-2 leading-relaxed text-neutral-300">{tr(lang, 'judgesBody')}</p>
+        <p className="mt-2 text-sm leading-relaxed">
+          <a
+            href={
+              lang === 'ko'
+                ? '/kr/competition/kang-sejin'
+                : '/en/competition/kang-sejin'
+            }
+            className="font-medium text-blue-300 hover:underline"
+          >
+            {lang === 'ko'
+              ? '강세진, 「The Plan : 민주주의 깨트리기」(새사연 이슈진단 160호, 2017) — 원문 재게시 →'
+              : 'Sejin Kang, “The Plan : 민주주의 깨트리기” (Saesayon Issue Briefing 160, 2017) — republished →'}
+          </a>
+        </p>
 
         <h2 className="mt-10 text-xl font-bold">{tr(lang, 'roadmapHeading')}</h2>
         <p className="mt-2 text-sm text-neutral-400">{tr(lang, 'roadmapIntro')}</p>
