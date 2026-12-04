@@ -71,8 +71,8 @@ const S = {
   },
   judgesHeading: { ko: '심사위원', en: 'Judging panel' },
   judgesBody: {
-    ko: '온라인 심사위원으로 강세진 연구위원(새로운 사회를 여는 연구원)과 피에르-제롬 베르주롱(Pierre-Jérôme Bergeron) 오타와대학교 수학통계학과 겸임교수가 참여합니다. 심사 기준표와 출품작을 미리 공유받아 온라인으로 심사합니다. 심사위원단은 주최 측과 초빙 전문가로 구성되며, 추가 위원은 확정되는 대로 공지합니다.',
-    en: 'Sejin Kang, Research Fellow at the Saesayon Institute for New Society, and Pierre-Jérôme Bergeron, Adjunct Professor in the Department of Mathematics and Statistics at the University of Ottawa, serve as online judges. They will receive the judging rubric and the entries in advance and judge online. The panel is the organizer plus invited experts; additional judges will be announced as confirmed.',
+    ko: '온라인 심사위원으로 강세진 연구위원(새로운 사회를 여는 연구원)과 피에르-제롬 베르주롱(Pierre-Jérôme Bergeron) 데이터 사이언스 컨설턴트가 참여합니다. 심사 기준표와 출품작을 미리 공유받아 온라인으로 심사합니다. 심사위원단은 주최 측과 초빙 전문가로 구성되며, 추가 위원은 확정되는 대로 공지합니다.',
+    en: 'Sejin Kang, Research Fellow at the Saesayon Institute for New Society, and Pierre-Jérôme Bergeron, Data Science Consultant, serve as online judges. They will receive the judging rubric and the entries in advance and judge online. The panel is the organizer plus invited experts; additional judges will be announced as confirmed.',
   },
   roadmapHeading: { ko: '로드맵', en: 'Roadmap' },
   roadmapIntro: {
