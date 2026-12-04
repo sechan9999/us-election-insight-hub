@@ -114,14 +114,14 @@ export default async function CompetitionGuidePage({
           {lang === 'ko' ? (
             <>
               공식 규칙, 2026년 11월 3일 주최 측 승인. In-kind 상품은 OhMyCode LLC 제공, 심사위원은
-              주최 측과 초빙 전문가(강세진 연구위원 — 새로운 사회를 여는 연구원), 문의:{' '}
+              주최 측과 초빙 전문가(강세진 연구위원 — 새로운 사회를 여는 연구원; 피에르-제롬 베르주롱(Pierre-Jérôme Bergeron) — 오타와대학교 수학통계학과 겸임교수), 문의:{' '}
               <A href="mailto:tcgyver@jnctv.com">tcgyver@jnctv.com</A>.
             </>
           ) : (
             <>
               Official rules, approved by the organizer on November 3, 2026. In-kind prizes provided
               by OhMyCode LLC; judging panel: organizer plus invited experts (Sejin Kang, Research
-              Fellow — Saesayon Institute for New Society); questions:{' '}
+              Fellow — Saesayon Institute for New Society; Pierre-Jérôme Bergeron, Adjunct Professor — University of Ottawa); questions:{' '}
               <A href="mailto:tcgyver@jnctv.com">tcgyver@jnctv.com</A>.
             </>
           )}
@@ -386,7 +386,7 @@ export default async function CompetitionGuidePage({
             <p className="mt-2 leading-relaxed text-neutral-300">
               심사는 2027년 1월 초에 진행됩니다. 수상작은 2027년 1월 15일에 발표되며, 참가 신청
               폼에 적힌 연락 이메일로 통지합니다. 심사위원: 주최 측과 초빙 전문가 — 강세진 연구위원(새로운
-              사회를 여는 연구원)이 온라인 심사위원으로 참여합니다. 추가 위원은 확정되는 대로
+              사회를 여는 연구원)과 피에르-제롬 베르주롱(Pierre-Jérôme Bergeron) 오타와대학교 수학통계학과 겸임교수가 온라인 심사위원으로 참여합니다. 추가 위원은 확정되는 대로
               공지합니다.
             </p>
 
@@ -699,7 +699,7 @@ export default async function CompetitionGuidePage({
           Judging takes place in early January 2027. Winners are announced on January 15, 2027, and
           notified via the contact email in the entry form. Judging panel: the organizer plus
           invited experts — Sejin Kang, Research Fellow at the Saesayon Institute for New Society,
-          serves as an online judge. Additional judges will be announced as confirmed.
+          and Pierre-Jérôme Bergeron, Adjunct Professor in the Department of Mathematics and Statistics at the University of Ottawa, serve as online judges. Additional judges will be announced as confirmed.
         </p>
 
         <h2 className="mt-10 text-xl font-bold">6. FAQ</h2>
