@@ -1,12 +1,27 @@
 // Per-request usage accounting for /api/agent.
 // One AsyncLocalStorage context per request, so the model loops and the
 // BigQuery helper in tools.ts can record usage without changing any tool
-// signature. Prices come from env vars only: when a price is unset, cost_usd
-// is null rather than a guess.
+// signature.
+//
+// Token semantics follow the Responses API usage object:
+//   input_tokens  includes input_tokens_details.cached_tokens
+//   output_tokens includes output_tokens_details.reasoning_tokens
+// Cost = (input - cached) * in + cached * cached_in + output * out.
+//
+// Prices (USD per 1M tokens) come from env vars. muse-spark-1.3 has defaults:
+// Meta Model API list price $1.25 in / $0.15 cached in / $4.25 out, confirmed
+// by the owner on 2026-12-07. Gemini and BigQuery have no defaults: when their
+// price is unset and they were used, the affected cost field is null.
 
 import { AsyncLocalStorage } from "node:async_hooks";
 
-export type ModelTokens = { calls: number; input_tokens: number; output_tokens: number };
+export type ModelTokens = {
+  calls: number;
+  input_tokens: number;
+  cached_input_tokens: number;
+  output_tokens: number;
+  reasoning_tokens: number;
+};
 
 export type Usage = {
   models: Record<string, ModelTokens>;
@@ -31,13 +46,17 @@ function current(): Usage | undefined {
   return store.getStore();
 }
 
-export function recordModel(model: string, inputTokens: unknown, outputTokens: unknown): void {
+export type TokenCounts = { input?: unknown; cached?: unknown; output?: unknown; reasoning?: unknown };
+
+export function recordModel(model: string, t: TokenCounts): void {
   const u = current();
   if (!u) return;
-  const m = (u.models[model] ??= { calls: 0, input_tokens: 0, output_tokens: 0 });
+  const m = (u.models[model] ??= { calls: 0, input_tokens: 0, cached_input_tokens: 0, output_tokens: 0, reasoning_tokens: 0 });
   m.calls += 1;
-  m.input_tokens += Number(inputTokens) || 0;
-  m.output_tokens += Number(outputTokens) || 0;
+  m.input_tokens += Number(t.input) || 0;
+  m.cached_input_tokens += Number(t.cached) || 0;
+  m.output_tokens += Number(t.output) || 0;
+  m.reasoning_tokens += Number(t.reasoning) || 0;
 }
 
 export function recordTool(ok: boolean): void {
@@ -55,15 +74,28 @@ export function recordBigQuery(bytesProcessed: unknown, cacheHit: unknown): void
   else u.bq_bytes_processed += Number(bytesProcessed) || 0;
 }
 
-// Price env vars, USD per 1M tokens (models) and per TiB (BigQuery on-demand).
-// Model keys: "muse-spark-1.3" -> META_PRICE_*, anything starting with
-// "gemini" -> GEMINI_PRICE_*.
-function priceFor(model: string): { inP: number; outP: number } | null {
-  const prefix = model.startsWith("gemini") ? "GEMINI" : "META";
-  const inP = Number(process.env[`${prefix}_PRICE_IN_PER_M`]);
-  const outP = Number(process.env[`${prefix}_PRICE_OUT_PER_M`]);
-  if (!Number.isFinite(inP) || !Number.isFinite(outP) || !process.env[`${prefix}_PRICE_IN_PER_M`]) return null;
-  return { inP, outP };
+type Price = { inP: number; cachedP: number; outP: number };
+
+const META_DEFAULT: Price = { inP: 1.25, cachedP: 0.15, outP: 4.25 };
+
+function envNum(name: string): number | undefined {
+  const raw = process.env[name];
+  if (raw === undefined || raw === "") return undefined;
+  const n = Number(raw);
+  return Number.isFinite(n) ? n : undefined;
+}
+
+// "muse-spark-*" -> META_PRICE_*, "gemini*" -> GEMINI_PRICE_*.
+function priceFor(model: string): Price | null {
+  const isGemini = model.startsWith("gemini");
+  const prefix = isGemini ? "GEMINI" : "META";
+  const fallback = isGemini ? undefined : META_DEFAULT;
+  const inP = envNum(`${prefix}_PRICE_IN_PER_M`) ?? fallback?.inP;
+  const outP = envNum(`${prefix}_PRICE_OUT_PER_M`) ?? fallback?.outP;
+  if (inP === undefined || outP === undefined) return null;
+  // Without a cached price, cached tokens are billed at the full input price.
+  const cachedP = envNum(`${prefix}_PRICE_CACHED_IN_PER_M`) ?? fallback?.cachedP ?? inP;
+  return { inP, cachedP, outP };
 }
 
 const TIB = 1024 ** 4;
@@ -73,10 +105,12 @@ export function costUsd(u: Usage): { llm: number | null; bigquery: number | null
   for (const [model, t] of Object.entries(u.models)) {
     const p = priceFor(model);
     if (!p) { llm = null; break; }
-    llm += (t.input_tokens * p.inP + t.output_tokens * p.outP) / 1e6;
+    const uncached = Math.max(0, t.input_tokens - t.cached_input_tokens);
+    llm += (uncached * p.inP + t.cached_input_tokens * p.cachedP + t.output_tokens * p.outP) / 1e6;
   }
-  const bqPrice = Number(process.env.BQ_PRICE_PER_TIB);
-  const bigquery = process.env.BQ_PRICE_PER_TIB && Number.isFinite(bqPrice) ? (u.bq_bytes_processed / TIB) * bqPrice : null;
+  const bqPrice = envNum("BQ_PRICE_PER_TIB");
+  // No BigQuery bytes means no BigQuery cost, priced or not.
+  const bigquery = u.bq_bytes_processed === 0 ? 0 : bqPrice === undefined ? null : (u.bq_bytes_processed / TIB) * bqPrice;
   const total = llm === null || bigquery === null ? null : llm + bigquery;
   const r = (x: number | null) => (x === null ? null : Math.round(x * 1e6) / 1e6);
   return { llm: r(llm), bigquery: r(bigquery), total: r(total) };

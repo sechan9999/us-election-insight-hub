@@ -46,17 +46,18 @@ test("refusal carries the INVALID_ELECTION code and no figure", () => {
 });
 
 test("usage accumulates inside a request context only", async () => {
-  recordModel("muse-spark-1.3", 10, 10); // outside a context: ignored
+  recordModel("muse-spark-1.3", { input: 10, output: 10 }); // outside a context: ignored
   const u = newUsage();
   await withUsage(u, async () => {
-    recordModel("muse-spark-1.3", 1000, 200);
-    recordModel("muse-spark-1.3", 1500, 300);
+    recordModel("muse-spark-1.3", { input: 1000, cached: 400, output: 200, reasoning: 50 });
+    recordModel("muse-spark-1.3", { input: 1500, output: 300 });
     recordTool(true);
     recordTool(false);
     recordBigQuery("1048576", false);
     recordBigQuery("999", true);
   });
-  assert.deepEqual(u.models["muse-spark-1.3"], { calls: 2, input_tokens: 2500, output_tokens: 500 });
+  assert.deepEqual(u.models["muse-spark-1.3"],
+    { calls: 2, input_tokens: 2500, cached_input_tokens: 400, output_tokens: 500, reasoning_tokens: 50 });
   assert.equal(u.tool_calls, 2);
   assert.equal(u.tool_errors, 1);
   assert.equal(u.bq_queries, 2);
@@ -64,15 +65,22 @@ test("usage accumulates inside a request context only", async () => {
   assert.equal(u.bq_bytes_processed, 1048576);
 });
 
-test("cost is null until prices are configured", () => {
+test("muse-spark cost uses the confirmed list price, cached input billed at $0.15/M", () => {
+  for (const k of ["META_PRICE_IN_PER_M", "META_PRICE_OUT_PER_M", "META_PRICE_CACHED_IN_PER_M", "BQ_PRICE_PER_TIB"]) delete process.env[k];
   const u = newUsage();
-  u.models["muse-spark-1.3"] = { calls: 1, input_tokens: 1_000_000, output_tokens: 1_000_000 };
+  // 1M input of which 400k cached, 1M output: 0.6*1.25 + 0.4*0.15 + 1*4.25 = 5.06
+  u.models["muse-spark-1.3"] = { calls: 1, input_tokens: 1_000_000, cached_input_tokens: 400_000, output_tokens: 1_000_000, reasoning_tokens: 0 };
+  assert.deepEqual(costUsd(u), { llm: 5.06, bigquery: 0, total: 5.06 });
   u.bq_bytes_processed = 1024 ** 4;
-  delete process.env.META_PRICE_IN_PER_M;
-  delete process.env.BQ_PRICE_PER_TIB;
-  assert.deepEqual(costUsd(u), { llm: null, bigquery: null, total: null });
-  process.env.META_PRICE_IN_PER_M = "0.5";
-  process.env.META_PRICE_OUT_PER_M = "2";
+  assert.deepEqual(costUsd(u), { llm: 5.06, bigquery: null, total: null });
   process.env.BQ_PRICE_PER_TIB = "6.25";
-  assert.deepEqual(costUsd(u), { llm: 2.5, bigquery: 6.25, total: 8.75 });
+  assert.deepEqual(costUsd(u), { llm: 5.06, bigquery: 6.25, total: 11.31 });
+});
+
+test("gemini cost is null until its price is set", () => {
+  delete process.env.GEMINI_PRICE_IN_PER_M;
+  delete process.env.GEMINI_PRICE_OUT_PER_M;
+  const u = newUsage();
+  u.models["gemini-2.5-flash"] = { calls: 1, input_tokens: 1000, cached_input_tokens: 0, output_tokens: 100, reasoning_tokens: 0 };
+  assert.equal(costUsd(u).llm, null);
 });

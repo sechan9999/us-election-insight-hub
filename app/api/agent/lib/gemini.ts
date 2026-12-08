@@ -84,7 +84,12 @@ export async function runGeminiLoop(
       });
       // Thinking tokens are billed as output tokens.
       const um = res.usageMetadata;
-      recordModel(MODEL, um?.promptTokenCount, (um?.candidatesTokenCount ?? 0) + (um?.thoughtsTokenCount ?? 0));
+      recordModel(MODEL, {
+        input: um?.promptTokenCount,
+        cached: um?.cachedContentTokenCount,
+        output: (um?.candidatesTokenCount ?? 0) + (um?.thoughtsTokenCount ?? 0),
+        reasoning: um?.thoughtsTokenCount,
+      });
       return res.candidates?.[0]?.content?.parts ?? [];
     }
 

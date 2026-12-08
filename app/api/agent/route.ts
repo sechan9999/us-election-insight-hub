@@ -170,9 +170,18 @@ async function callSpark(apiKey: string, input: MsgItem[], system: string): Prom
   if (!res.ok) {
     return { output: [], error: `Meta Model API error (${res.status}).` };
   }
-  // Responses-API usage block; field names checked defensively.
-  const u = (payload.usage ?? {}) as Record<string, unknown>;
-  recordModel(MODEL, u.input_tokens ?? u.prompt_tokens, u.output_tokens ?? u.completion_tokens);
+  // Responses API usage object: input_tokens includes cached_tokens,
+  // output_tokens includes reasoning_tokens.
+  const u = (payload.usage ?? {}) as {
+    input_tokens?: number; output_tokens?: number;
+    input_tokens_details?: { cached_tokens?: number };
+    output_tokens_details?: { reasoning_tokens?: number };
+  };
+  recordModel(MODEL, {
+    input: u.input_tokens, output: u.output_tokens,
+    cached: u.input_tokens_details?.cached_tokens,
+    reasoning: u.output_tokens_details?.reasoning_tokens,
+  });
   return { output: (payload.output as MsgItem[]) || [] };
 }
 
