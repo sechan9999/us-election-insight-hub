@@ -48,6 +48,12 @@ const S = {
     en: 'A competition to analyze the 18th–21st election data from the same public materials and verify every figure against the originals. Prizes: $1,000 (first place) + Hub Contributor for 6 months (2nd–3rd place).',
   },
   compCta: { ko: '컴피티션 안내 보기 →', en: 'See the competition announcement →' },
+  svcTitle: { ko: '🛠️ 서비스: 선거 데이터 분석 · 컴피티션', en: '🛠️ Services: election data analysis · competitions' },
+  svcBody: {
+    ko: 'OhMyCode LLC가 제공하는 서비스: 18–21대 대선 데이터 분석(원본 대조·재현 가능)과 공개 데이터 분석 컴피티션 개최.',
+    en: 'Services from OhMyCode LLC: election data analysis over the 18th–21st elections (verifiable against the originals, reproducible) and open data analysis competitions.',
+  },
+  svcCta: { ko: '서비스 보기 →', en: 'See our services →' },
   demoVideo: { ko: '▶ 데모 영상 보기 (영어 내레이션, 약 2분 44초)', en: '▶ Watch the demo video (English narration, 2:44)' },
   archiveHeading: { ko: '원본 기록 아카이브', en: 'Original-records archives' },
   archiveIntro: {
@@ -190,6 +196,15 @@ export default async function KoreaPage({
           <div className="text-lg font-semibold text-violet-300">{tr(lang, 'compTitle')}</div>
           <div className="mt-1 text-sm text-neutral-300">{tr(lang, 'compBody')}</div>
           <div className="mt-2 text-sm font-medium text-violet-300">{tr(lang, 'compCta')}</div>
+        </a>
+
+        <a
+          href={`/kr/services?lang=${lang}`}
+          className="mt-4 block rounded-xl border border-amber-400/30 bg-amber-400/10 p-5 hover:bg-amber-400/15"
+        >
+          <div className="text-lg font-semibold text-amber-300">{tr(lang, 'svcTitle')}</div>
+          <div className="mt-1 text-sm text-neutral-300">{tr(lang, 'svcBody')}</div>
+          <div className="mt-2 text-sm font-medium text-amber-300">{tr(lang, 'svcCta')}</div>
         </a>
 
         <a
