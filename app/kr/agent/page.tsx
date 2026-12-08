@@ -94,6 +94,9 @@ type Res = {
   answer?: string; steps?: Step[]; citations?: Citation[]; source?: string;
   abstain?: boolean; reason?: string; error?: string;
   model?: string; fallback?: boolean; fallback_reason?: string;
+  share_token?: string;
+  // Present when the answer was loaded from a permalink (/api/agent/answer).
+  stored?: boolean; id?: string; created_at?: string; revision?: string | null; question?: string;
 };
 
 const EXAMPLES_KO = [
@@ -122,6 +125,11 @@ const T: Record<Lang, {
   chartsTitle: string; chartNote: string;
   turnoutTrend: string; candidateShares: string; swingRanking: string;
   marginTrend: string; national: string;
+  makeLink: string; linkMaking: string; linkReady: string; copy: string; copied: string;
+  linkFailed: string; shareNote: string; storedBanner: string; storedLoadFailed: string;
+  fbOpen: string; fbTitle: string; fbKind: string; fbKinds: Record<string, string>;
+  fbNote: string; fbSource: string; fbSubmit: string; fbSending: string; fbThanks: string;
+  fbFailed: string; fbNoteShort: string; fbBadUrl: string;
 }> = {
   ko: {
     back: "← 한국 대선 데이터로 돌아가기",
@@ -167,6 +175,27 @@ const T: Record<Lang, {
     swingRanking: "스윙 순위",
     marginTrend: "마진 추이",
     national: "전국",
+    makeLink: "고정 링크 만들기",
+    linkMaking: "링크 만드는 중…",
+    linkReady: "이 답변의 고정 링크입니다. 참가작에 수치 출처로 인용할 수 있습니다.",
+    copy: "복사",
+    copied: "복사됨",
+    linkFailed: "링크를 만들지 못했습니다. 잠시 후 다시 시도하세요.",
+    shareNote: "링크를 만들거나 신고하면 이 질문과 답변이 저장되고, 링크를 가진 누구나 볼 수 있습니다. 링크는 답변 후 24시간 안에 만들 수 있습니다.",
+    storedBanner: "저장된 답변입니다. 서버가 답한 내용을 그대로 보관한 것으로, 이후 수정되지 않습니다.",
+    storedLoadFailed: "저장된 답변을 찾을 수 없습니다.",
+    fbOpen: "수치가 틀림 신고",
+    fbTitle: "어떤 수치가 틀렸나요?",
+    fbKind: "유형",
+    fbKinds: { wrong_figure: "수치가 원본과 다름", wrong_region: "지역·투표구가 잘못됨", missing_data: "있어야 할 자료가 없음", other: "기타" },
+    fbNote: "틀린 수치와 맞다고 보는 값을 적어 주세요. 예: 종로구 투표수 99,261이 상황표에는 99,216",
+    fbSource: "근거 링크 (선택). 예: 개표상황표 이미지 주소",
+    fbSubmit: "신고 보내기",
+    fbSending: "보내는 중…",
+    fbThanks: "신고가 접수되었습니다. 원본으로 확인한 뒤 평가 문항에 반영합니다.",
+    fbFailed: "신고를 보내지 못했습니다. 잠시 후 다시 시도하세요.",
+    fbNoteShort: "내용을 5자 이상 적어 주세요.",
+    fbBadUrl: "근거 링크는 http:// 또는 https:// 로 시작해야 합니다.",
   },
   en: {
     back: "← Back to Korean election data",
@@ -212,6 +241,27 @@ const T: Record<Lang, {
     swingRanking: "Swing ranking",
     marginTrend: "Margin trend",
     national: "National",
+    makeLink: "Create permalink",
+    linkMaking: "Creating link…",
+    linkReady: "Permanent link to this answer. You can cite it as the source of a figure in a competition entry.",
+    copy: "Copy",
+    copied: "Copied",
+    linkFailed: "Could not create the link. Please try again shortly.",
+    shareNote: "Creating a link or sending a report stores this question and answer, and anyone with the link can view it. Links can be created within 24 hours of the answer.",
+    storedBanner: "Stored answer: kept exactly as the server returned it, never edited afterwards.",
+    storedLoadFailed: "Stored answer not found.",
+    fbOpen: "Report a wrong figure",
+    fbTitle: "Which figure is wrong?",
+    fbKind: "Type",
+    fbKinds: { wrong_figure: "Figure differs from the source", wrong_region: "Wrong district or precinct", missing_data: "Data that should exist is missing", other: "Other" },
+    fbNote: "Write the wrong figure and the value you believe is right, e.g. Jongno votes cast 99,261 but the tally sheet shows 99,216",
+    fbSource: "Evidence link (optional), e.g. the tally-sheet image URL",
+    fbSubmit: "Send report",
+    fbSending: "Sending…",
+    fbThanks: "Report received. It will be checked against the source records and added to the evaluation set.",
+    fbFailed: "Could not send the report. Please try again shortly.",
+    fbNoteShort: "Please write at least 5 characters.",
+    fbBadUrl: "The evidence link must start with http:// or https://.",
   },
 };
 
@@ -409,9 +459,79 @@ export default function Agent() {
   const [res, setRes] = useState<Res | null>(null);
   const [err, setErr] = useState("");
   const [lang, setLang] = useState<Lang>("ko");
+  const [link, setLink] = useState<string | null>(null);
+  const [linkState, setLinkState] = useState<"idle" | "making" | "failed">("idle");
+  const [copied, setCopied] = useState(false);
+  const [fbOpen, setFbOpen] = useState(false);
+  const [fbKind, setFbKind] = useState("wrong_figure");
+  const [fbNote, setFbNote] = useState("");
+  const [fbSource, setFbSource] = useState("");
+  const [fbState, setFbState] = useState<"idle" | "sending" | "sent" | "failed">("idle");
+  const [fbErr, setFbErr] = useState("");
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get("lang") === "en") setLang("en");
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("lang") === "en") setLang("en");
+    // Permalink: /kr/agent?a=<id> shows the stored answer as it was produced.
+    const id = params.get("a");
+    if (id && /^[A-Za-z0-9_-]{12}$/.test(id)) {
+      setLoading(true);
+      fetch(`/api/agent/answer?id=${id}`)
+        .then(async (r) => {
+          const a = await r.json();
+          if (!r.ok) throw new Error(a.error || "not_found");
+          setRes(a); setAskedQ(a.question ?? ""); setQ(a.question ?? "");
+          setLink(`${window.location.origin}/kr/agent?a=${id}`);
+        })
+        .catch(() => setErr(T[params.get("lang") === "en" ? "en" : "ko"].storedLoadFailed))
+        .finally(() => setLoading(false));
+    }
   }, []);
+  function resetShare() {
+    setLink(null); setLinkState("idle"); setCopied(false);
+    setFbOpen(false); setFbNote(""); setFbSource(""); setFbState("idle"); setFbErr("");
+  }
+  function setPermalinkInUrl(id: string | null) {
+    const url = new URL(window.location.href);
+    if (id) url.searchParams.set("a", id); else url.searchParams.delete("a");
+    window.history.replaceState(null, "", url);
+  }
+  async function makeLink() {
+    if (!res?.share_token) return;
+    setLinkState("making");
+    try {
+      const r = await fetch("/api/agent/share", {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ token: res.share_token }),
+      });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.error);
+      setLink(`${window.location.origin}${j.url}`); setPermalinkInUrl(j.id); setLinkState("idle");
+    } catch {
+      setLinkState("failed");
+    }
+  }
+  async function copyLink() {
+    if (!link) return;
+    try { await navigator.clipboard.writeText(link); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { /* clipboard blocked */ }
+  }
+  async function sendFeedback() {
+    if (fbNote.trim().length < 5) { setFbErr(t.fbNoteShort); return; }
+    if (fbSource.trim() && !/^https?:\/\//i.test(fbSource.trim())) { setFbErr(t.fbBadUrl); return; }
+    setFbErr(""); setFbState("sending");
+    try {
+      const target = res?.stored && res.id ? { answer_id: res.id } : { token: res?.share_token };
+      const r = await fetch("/api/agent/feedback", {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ ...target, kind: fbKind, note: fbNote, source_url: fbSource, lang }),
+      });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.error);
+      setFbState("sent");
+      if (!link && j.url) { setLink(`${window.location.origin}${j.url}`); setPermalinkInUrl(j.answer_id); }
+    } catch {
+      setFbState("failed");
+    }
+  }
   const t = T[lang];
   const charts = res ? buildCharts(res.steps ?? [], lang) : [];
   function setLanguage(l: Lang) {
@@ -425,6 +545,7 @@ export default function Agent() {
     const query = (question ?? q).trim();
     if (!query) { setErr(t.emptyQ); return; }
     setErr(""); setLoading(true); setRes(null); setAskedQ(query);
+    resetShare(); setPermalinkInUrl(null);
     try {
       const r = await fetch("/api/agent", {
         method: "POST",
@@ -544,12 +665,68 @@ export default function Agent() {
           <div className="rounded-xl border border-white/10 bg-white/5 p-5">
             <div className="space-y-3 text-base leading-relaxed text-neutral-100">{renderAnswer(res.answer)}</div>
           </div>
-          <div className="mt-3">
+          {res.stored && (
+            <p className="mt-2 text-xs text-teal-300">
+              {t.storedBanner} {res.created_at ? `· ${new Date(res.created_at).toLocaleString()}` : ""}{res.revision ? ` · ${res.revision}` : ""}
+            </p>
+          )}
+          <div className="mt-3 flex flex-wrap gap-2">
             <button onClick={downloadReport}
               className="rounded-lg border border-white/15 px-4 py-2 text-sm text-blue-300 hover:bg-white/10">
               {t.downloadReport}
             </button>
+            {!link && res.share_token && (
+              <button onClick={makeLink} disabled={linkState === "making"}
+                className="rounded-lg border border-white/15 px-4 py-2 text-sm text-blue-300 hover:bg-white/10 disabled:opacity-50">
+                {linkState === "making" ? t.linkMaking : t.makeLink}
+              </button>
+            )}
+            {(res.share_token || res.stored) && fbState !== "sent" && (
+              <button onClick={() => setFbOpen(!fbOpen)}
+                className="rounded-lg border border-white/15 px-4 py-2 text-sm text-amber-300 hover:bg-white/10">
+                {t.fbOpen}
+              </button>
+            )}
           </div>
+          {linkState === "failed" && <p className="mt-2 text-sm text-red-400">{t.linkFailed}</p>}
+          {link && (
+            <div className="mt-3 rounded-lg border border-teal-400/30 bg-teal-400/10 p-3 text-sm">
+              <p className="text-teal-200">{t.linkReady}</p>
+              <div className="mt-2 flex gap-2">
+                <input readOnly value={link} onFocus={(e) => e.target.select()}
+                  className="flex-1 rounded border border-white/15 bg-black/30 px-2 py-1 text-xs text-neutral-100" />
+                <button onClick={copyLink} className="rounded border border-white/15 px-3 py-1 text-xs text-blue-300 hover:bg-white/10">
+                  {copied ? t.copied : t.copy}
+                </button>
+              </div>
+            </div>
+          )}
+          {fbOpen && fbState !== "sent" && (
+            <div className="mt-3 space-y-2 rounded-lg border border-amber-400/30 bg-amber-400/5 p-3 text-sm">
+              <p className="font-medium text-amber-200">{t.fbTitle}</p>
+              <label className="block text-xs text-neutral-400">
+                {t.fbKind}{" "}
+                <select value={fbKind} onChange={(e) => setFbKind(e.target.value)}
+                  className="ml-1 rounded border border-white/15 bg-black/30 px-2 py-1 text-neutral-100">
+                  {Object.entries(t.fbKinds).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+                </select>
+              </label>
+              <textarea value={fbNote} onChange={(e) => setFbNote(e.target.value)} maxLength={1000} rows={3}
+                placeholder={t.fbNote}
+                className="w-full rounded border border-white/15 bg-black/30 px-2 py-1 text-neutral-100 placeholder:text-neutral-500" />
+              <input value={fbSource} onChange={(e) => setFbSource(e.target.value)} maxLength={500}
+                placeholder={t.fbSource}
+                className="w-full rounded border border-white/15 bg-black/30 px-2 py-1 text-neutral-100 placeholder:text-neutral-500" />
+              {fbErr && <p className="text-red-400">{fbErr}</p>}
+              {fbState === "failed" && <p className="text-red-400">{t.fbFailed}</p>}
+              <button onClick={sendFeedback} disabled={fbState === "sending"}
+                className="rounded-lg border border-white/15 bg-amber-700/60 px-4 py-1.5 text-white disabled:opacity-50">
+                {fbState === "sending" ? t.fbSending : t.fbSubmit}
+              </button>
+            </div>
+          )}
+          {fbState === "sent" && <p className="mt-3 text-sm text-emerald-300">{t.fbThanks}</p>}
+          {(res.share_token || res.stored) && !res.stored && <p className="mt-2 text-xs text-neutral-500">{t.shareNote}</p>}
 
           {charts.length > 0 && (
             <div className="mt-4">
