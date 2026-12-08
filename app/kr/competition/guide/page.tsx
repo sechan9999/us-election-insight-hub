@@ -335,6 +335,10 @@ export default async function CompetitionGuidePage({
                 <A href="https://app.ohmycodellc.com/kr/agent">
                   https://app.ohmycodellc.com/kr/agent
                 </A>
+                <br />
+                에이전트 답변의 고정 링크는 수치를 어떻게 조회했는지 보여 주는 기록으로 참가작에
+                첨부할 수 있습니다. 다만 에이전트 출력 자체는 출처가 아니므로, 모든 수치는 원본
+                기록과 직접 대조해야 합니다(규칙 3.7).
               </li>
               <li>
                 대시보드, 21대 대선 비교 뷰:{' '}
@@ -647,6 +651,10 @@ export default async function CompetitionGuidePage({
           <li>
             Data exploration agent (ask questions, check figures, view tally sheets):{' '}
             <A href="https://app.ohmycodellc.com/kr/agent">https://app.ohmycodellc.com/kr/agent</A>
+            <br />
+            An answer permalink may be included in your entry as a record of how a figure was
+            retrieved. Agent output itself is not a source: every figure must still be verified
+            directly against the original records (rule 3.7).
           </li>
           <li>
             Dashboard, 21st election compare view:{' '}
