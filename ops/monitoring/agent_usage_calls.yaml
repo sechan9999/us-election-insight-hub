@@ -1,6 +1,6 @@
 # Counter: one entry per /api/agent request (scope-guard refusals included).
-# gcloud logging metrics create agent_usage_requests --config-from-file=ops/monitoring/agent_usage_requests.yaml --project=electoral-hub-510410
-description: "/api/agent requests (one agent_usage log line each)"
+# gcloud logging metrics create agent_usage_calls --config-from-file=ops/monitoring/agent_usage_calls.yaml --project=electoral-hub-510410
+description: "/api/agent requests: one agent_usage log line per question (all model calls in the loop summed)"
 filter: >-
   resource.type="cloud_run_revision"
   resource.labels.service_name="us-election-insight-hub"
