@@ -165,6 +165,28 @@ async function callSpark(apiKey: string, input: MsgItem[], system: string): Prom
   if (!res.ok) {
     return { output: [], error: `Meta Model API error (${res.status}).` };
   }
+  // Structured usage log for the Cloud Logging log-based metric + alert
+  // (agent_usage_calls, agent_usage_cost_usd). Rates are the Meta Model
+  // API standard tier for muse-spark-1.3: $1.25/1M input, $4.25/1M
+  // output tokens. One line per model call (callSpark runs once per loop
+  // iteration). The Gemini fallback path does not report usage, so it is
+  // not covered here.
+  const u = payload.usage as
+    | { input_tokens?: number; output_tokens?: number }
+    | undefined;
+  if (u) {
+    const costUsd =
+      (u.input_tokens ?? 0) * 1.25e-6 + (u.output_tokens ?? 0) * 4.25e-6;
+    console.log(
+      JSON.stringify({
+        event: 'agent_usage',
+        model: MODEL,
+        input_tokens: u.input_tokens ?? 0,
+        output_tokens: u.output_tokens ?? 0,
+        cost_usd: +costUsd.toFixed(6),
+      }),
+    );
+  }
   return { output: (payload.output as MsgItem[]) || [] };
 }
 
