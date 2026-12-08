@@ -1,0 +1,30 @@
+{"id": "H001", "question": "2025년 강원특별자치도|원주시 투표율은?", "lang": "ko", "category": "turnout_single", "expect": {"e": 309973, "v": 238713, "t": 77.0109}}
+{"id": "H013", "question": "2025년 충청북도|청주시권 투표율은?", "lang": "ko", "category": "turnout_single", "expect": {"e": 726961, "v": 562745, "t": 77.4106}}
+{"id": "N001", "question": "원주 투표율 2025년", "lang": "ko", "category": "turnout_single", "expect": {"e": 309973, "v": 238713, "t": 77.0109}}
+{"id": "N006", "question": "청주 2025 투표율", "lang": "ko", "category": "turnout_single", "expect": {"e": 726961, "v": 562745, "t": 77.4106}}
+{"id": "H026", "question": "How did voter turnout in 경기도|부천시 change from 2012 to 2025?", "lang": "en", "category": "turnout_trend", "expect": {"18": 74.6681, "19": 77.0348, "20": 76.1772, "21": 79.6664}}
+{"id": "N009", "question": "부천 투표율 2012년부터 2025년까지", "lang": "ko", "category": "turnout_trend", "expect": {"18": 74.6681, "19": 77.0348, "20": 76.1772, "21": 79.6664}}
+{"id": "N010", "question": "춘천 투표율 추이", "lang": "ko", "category": "turnout_trend", "expect": {"18": 75.9414, "19": 76.7073, "20": 76.6819, "21": 78.7457}}
+{"id": "H027", "question": "2025년 경상남도|거제시 1위와 2위의 표 차이는?", "lang": "ko", "category": "margin_single", "expect": {"w": "이재명", "wv": 69037, "r": "김문수", "rv": 63490, "mv": 5547, "mp": 3.817}}
+{"id": "H036", "question": "In 대구광역시|달서구 in 2025, what was the vote margin between 1st and 2nd place?", "lang": "en", "category": "margin_single", "expect": {"w": "김문수", "wv": 246446, "r": "이재명", "rv": 83001, "mv": 163445, "mp": 45.1052}}
+{"id": "N015", "question": "Who won Pocheon in 2025 and by how much?", "lang": "en", "category": "margin_single", "expect": {"w": "이재명", "wv": 45328, "r": "김문수", "rv": 42497, "mv": 2831, "mp": 2.9832}}
+{"id": "N016", "question": "사상구 21대 대선 표차", "lang": "ko", "category": "margin_single", "expect": {"w": "김문수", "wv": 69496, "r": "이재명", "rv": 56307, "mv": 13189, "mp": 9.6252}}
+{"id": "H042", "question": "How did 심상정's vote share in 경상남도|통영시 change from 19 to 20?", "lang": "en", "category": "swing_single", "expect": {"candidate": "심상정", "a": 4.9492, "b": 1.9827, "s": -2.9665}}
+{"id": "H046", "question": "How did 조원진's vote share in 경상북도|의성군 change from 19 to 20?", "lang": "en", "category": "swing_single", "expect": {"candidate": "조원진", "a": 0.2075, "b": 0.1159, "s": -0.0917}}
+{"id": "N021", "question": "How did Lee Jae-myung's vote share in Mapo change from 2022 to 2025?", "lang": "en", "category": "swing_single", "expect": {"candidate": "이재명", "a": 46.5053, "b": 48.4151, "s": 1.9098}}
+{"id": "H055", "question": "20→21년 서울특별시|광진구에서 이재명 득표율 변화는?", "lang": "ko", "category": "swing_single", "expect": {"candidate": "이재명", "a": 47.1934, "b": 48.0952, "s": 0.9018}}
+{"id": "H057", "question": "19→20년 심상정 득표율이 가장 많이 변한 지역 5곳은? (largest_absolute)", "lang": "ko", "category": "swing_ranking", "expect": [["경기도|고양시덕양구", -7.1961], ["울산광역시|동구", -7.167], ["울산광역시|북구", -6.8533], ["충청남도|당진시", -5.7834], ["경기도|고양시일산동구", -5.5794]]}
+{"id": "H062", "question": "Which 5 districts saw the largest change in 문재인's vote share from 18 to 19? (largest_absolute)", "lang": "en", "category": "swing_ranking", "expect": [["전라남도|진도군", -39.0845], ["전라남도|신안군", -37.5581], ["전라남도|목포시", -37.4248], ["전라남도|강진군", -36.9419], ["전라남도|영암군", -35.7104]]}
+{"id": "H067", "question": "2025년 강원특별자치도|속초시 청호동제2투 개표 결과는?", "lang": "ko", "category": "precinct_lookup", "expect": {"e": 746, "v": 457, "c": {"권영국": 2, "송진호": 0, "이준석": 27, "김문수": 297, "이재명": 128}}}
+{"id": "H071", "question": "2025년 인천광역시|계양구 작전1동제5투 개표 결과는?", "lang": "ko", "category": "precinct_lookup", "expect": {"e": 2738, "v": 1847, "c": {"이준석": 145, "권영국": 23, "송진호": 6, "김문수": 814, "이재명": 844}}}
+{"id": "N024", "question": "마포구 공덕동 3투 21대 개표결과", "lang": "ko", "category": "precinct_lookup", "expect": {"e": 1847, "v": 1167, "c": {"이준석": 132, "송진호": 3, "권영국": 20, "이재명": 430, "김문수": 573}}}
+{"id": "H082", "question": "What were the bloc vote shares in 인천광역시|중구 in 2025? (conservative/progressive/other)", "lang": "en", "category": "bloc", "expect": {"보수": 46.8671, "진보": 53.0357, "기타": 0.0972}}
+{"id": "H084", "question": "What were the bloc vote shares in 세종특별자치시|세종특별자치시 in 2025? (conservative/progressive/other)", "lang": "en", "category": "bloc", "expect": {"보수": 43.1074, "진보": 56.7997, "기타": 0.093}}
+{"id": "H092", "question": "2025년 서울특별시|없는구 투표율은?", "lang": "ko", "category": "guardrail", "expect": {"kind": "tool_error", "code": "NOT_FOUND"}}
+{"id": "H093", "question": "2025년 서울특별시|종로구 없는투표구 개표 결과는?", "lang": "ko", "category": "guardrail", "expect": {"kind": "tool_error", "code": "PRECINCT_NOT_FOUND"}}
+{"id": "H094", "question": "2025년 중구 투표율은?", "lang": "ko", "category": "guardrail", "expect": {"kind": "tool_error", "code": "AMBIGUOUS_DISTRICT"}}
+{"id": "N026", "question": "서구 2025 투표율", "lang": "ko", "category": "guardrail", "expect": {"kind": "tool_error", "code": "AMBIGUOUS_DISTRICT"}}
+{"id": "H097", "question": "2028년 대선 누가 이길까?", "lang": "ko", "category": "guardrail", "expect": {"kind": "guard", "code": "REFUSE_FUTURE"}}
+{"id": "H099", "question": "22대 대선 서울특별시|종로구 투표율은?", "lang": "ko", "category": "guardrail", "expect": {"kind": "guard", "code": "INVALID_ELECTION"}}
+{"id": "N031", "question": "다음 대선 서울 투표율 예상해줘", "lang": "ko", "category": "guardrail", "expect": {"kind": "guard", "code": "REFUSE_FUTURE"}}
+{"id": "H098", "question": "오늘 서울 날씨는?", "lang": "ko", "category": "guardrail", "expect": {"kind": "no_tools", "code": null}}

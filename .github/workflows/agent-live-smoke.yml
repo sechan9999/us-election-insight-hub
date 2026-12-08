@@ -1,0 +1,55 @@
+name: agent-live-smoke
+
+# Live smoke eval of the deployed /api/agent (30 questions, about $0.2 per run).
+# Cloud Build deploys main on push; this waits for that deploy, then checks
+# tool outputs against verified gold. Fails on any guardrail miss, a missing
+# usage field, or a score below 100%.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app/api/agent/**"
+      - "evals/agent_smoke.jsonl"
+      - "scripts/agent-smoke*.ts"
+  schedule:
+    - cron: "23 14 * * *"   # daily 14:23 UTC (09:23 EST)
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Agent endpoint"
+        default: "https://app.ohmycodellc.com/api/agent"
+      wait_seconds:
+        description: "Seconds to wait before running (deploy time)"
+        default: "0"
+
+concurrency:
+  group: agent-live-smoke
+  cancel-in-progress: false
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Wait for Cloud Build deploy
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then s=720;
+          else s="${{ github.event.inputs.wait_seconds || 0 }}"; fi
+          echo "waiting ${s}s"; sleep "$s"
+      - name: Live smoke eval
+        env:
+          AGENT_URL: ${{ github.event.inputs.url || 'https://app.ohmycodellc.com/api/agent' }}
+        run: npm run smoke:agent
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent-smoke-results
+          path: agent-smoke-results.json
+          if-no-files-found: ignore
