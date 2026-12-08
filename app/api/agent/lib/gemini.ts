@@ -6,6 +6,7 @@
 
 import { GoogleGenAI } from "@google/genai";
 import { TOOLS, type ToolResult } from "./tools";
+import { recordModel, recordTool } from "./usage";
 
 const PROJECT = process.env.GOOGLE_CLOUD_PROJECT || "electoral-hub-510410";
 const LOCATION = process.env.GOOGLE_CLOUD_LOCATION || "us-central1";
@@ -81,6 +82,9 @@ export async function runGeminiLoop(
           temperature: 0,
         },
       });
+      // Thinking tokens are billed as output tokens.
+      const um = res.usageMetadata;
+      recordModel(MODEL, um?.promptTokenCount, (um?.candidatesTokenCount ?? 0) + (um?.thoughtsTokenCount ?? 0));
       return res.candidates?.[0]?.content?.parts ?? [];
     }
 
@@ -107,6 +111,7 @@ export async function runGeminiLoop(
         } else {
           result = await fn(args);
         }
+        recordTool(result.ok);
         if (result.ok) {
           for (const c of result.citations as { election: number }[]) elections.add(c.election);
           steps.push({ tool: name, args, ok: true, data: result.data });

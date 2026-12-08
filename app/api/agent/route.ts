@@ -13,6 +13,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { TOOLS, citationsFor, type ToolResult } from "./lib/tools";
 import { CANDIDATE_EN, SIDO_EN } from "./lib/names";
 import { runGeminiLoop, type LoopResult, type Step } from "./lib/gemini";
+import { outOfScopeElection, scopeRefusal } from "./lib/scope";
+import { costUsd, newUsage, recordModel, recordTool, withUsage, type Usage } from "./lib/usage";
+import { createHash } from "node:crypto";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -61,6 +64,8 @@ NON-NEGOTIABLE RULES — the tools enforce them; never work around them in prose
 7. Stay neutral and factual. Report figures and their level (precinct / district / national) plainly, without partisan commentary.
 8. Two registered 20th-election candidates, 안철수 (People Party) and 김동연 (New Wave), withdrew before election day and have NO rows: if asked, say they withdrew and received no votes in the file; do not invent figures.
 9. When a district is a merged or renamed unit (mapping_type merged / rename), name the published districts the tool returns for it (e.g. Bucheon = Sosa + Ojeong + Wonmi summed).
+10. The data covers ONLY elections 18, 19, 20 and 21. If the user asks about any other election (e.g. "22대", "17대", 2027, 2030), say it is outside the data and stop. Never answer with another election's figures, and never treat an unknown election number as the nearest covered one.
+11. Do not do arithmetic in prose. Report differences, swings and margins exactly as the tool returns them (e.g. swing_pp, margin_pp), never recomputed from rounded shares.
 
 TOOL-CALL RECIPES (do not improvise shortcuts):
 - Turnout trend for one district, 2012→2025: four turnout calls (one per election, same district).
@@ -165,28 +170,9 @@ async function callSpark(apiKey: string, input: MsgItem[], system: string): Prom
   if (!res.ok) {
     return { output: [], error: `Meta Model API error (${res.status}).` };
   }
-  // Structured usage log for the Cloud Logging log-based metric + alert
-  // (agent_usage_calls, agent_usage_cost_usd). Rates are the Meta Model
-  // API standard tier for muse-spark-1.3: $1.25/1M input, $4.25/1M
-  // output tokens. One line per model call (callSpark runs once per loop
-  // iteration). The Gemini fallback path does not report usage, so it is
-  // not covered here.
-  const u = payload.usage as
-    | { input_tokens?: number; output_tokens?: number }
-    | undefined;
-  if (u) {
-    const costUsd =
-      (u.input_tokens ?? 0) * 1.25e-6 + (u.output_tokens ?? 0) * 4.25e-6;
-    console.log(
-      JSON.stringify({
-        event: 'agent_usage',
-        model: MODEL,
-        input_tokens: u.input_tokens ?? 0,
-        output_tokens: u.output_tokens ?? 0,
-        cost_usd: +costUsd.toFixed(6),
-      }),
-    );
-  }
+  // Responses-API usage block; field names checked defensively.
+  const u = (payload.usage ?? {}) as Record<string, unknown>;
+  recordModel(MODEL, u.input_tokens ?? u.prompt_tokens, u.output_tokens ?? u.completion_tokens);
   return { output: (payload.output as MsgItem[]) || [] };
 }
 
@@ -228,6 +214,7 @@ async function runMetaLoop(apiKey: string, question: string, system: string): Pr
       } else {
         result = await fn(args);
       }
+      recordTool(result.ok);
       if (result.ok) {
         for (const c of result.citations as { election: number }[]) elections.add(c.election);
         steps.push({ tool: name, args, ok: true, data: result.data });
@@ -245,7 +232,44 @@ async function runMetaLoop(apiKey: string, question: string, system: string): Pr
   return { answer: "", steps, elections: [...elections], error: "Meta loop ended without a final answer." };
 }
 
+// Usage record attached to every model-bearing response and written as one
+// structured log line (Cloud Run -> Cloud Logging; sink to BigQuery for
+// daily cost). The question text is logged only when LOG_QUESTIONS=1;
+// otherwise only its hash and length.
+function usageRecord(u: Usage, t0: number, extra: Record<string, unknown>) {
+  return {
+    latency_ms: Date.now() - t0,
+    models: u.models,
+    tool_calls: u.tool_calls,
+    tool_errors: u.tool_errors,
+    bq_queries: u.bq_queries,
+    bq_cache_hits: u.bq_cache_hits,
+    bq_bytes_processed: u.bq_bytes_processed,
+    cost_usd: costUsd(u),
+    ...extra,
+  };
+}
+
+function logUsage(question: string, lang: string, record: Record<string, unknown>) {
+  const entry: Record<string, unknown> = {
+    severity: "INFO",
+    event: "agent_usage",
+    q_sha256: createHash("sha256").update(question).digest("hex").slice(0, 16),
+    q_chars: question.length,
+    lang,
+    ...record,
+  };
+  if (process.env.LOG_QUESTIONS === "1") entry.question = question;
+  console.log(JSON.stringify(entry));
+}
+
 export async function POST(req: NextRequest) {
+  const t0 = Date.now();
+  const usage = newUsage();
+  return withUsage(usage, () => handle(req, t0, usage));
+}
+
+async function handle(req: NextRequest, t0: number, usage: Usage) {
   try {
     if (rateLimited(clientIp(req))) {
       return NextResponse.json({ error: "Too many requests. Please wait a minute and try again." }, { status: 429 });
@@ -269,15 +293,31 @@ export async function POST(req: NextRequest) {
     // The UI toggle decides the answer language; callers that send no lang
     // keep the old behavior (answer in the question's language).
     const langMode: AnswerLang = lang === "en" ? "en" : lang === "ko" ? "ko" : "question";
+
+    // Scope guard: refuse elections outside 18-21 before any model call.
+    const hit = outOfScopeElection(question);
+    if (hit) {
+      const replyLang = langMode === "question" ? (/[가-힣]/.test(question) ? "ko" : "en") : langMode;
+      const record = usageRecord(usage, t0, { model: "scope_guard", fallback: false, guard: "INVALID_ELECTION" });
+      logUsage(question, langMode, record);
+      return NextResponse.json({
+        answer: scopeRefusal(hit, replyLang), steps: [], citations: [],
+        source: "scope guard (no model call)", model: "scope_guard", fallback: false,
+        guard: { code: "INVALID_ELECTION", matched: hit.text }, usage: record,
+      });
+    }
+
     const system = systemPrompt(langMode);
 
     const meta = await runMetaLoop(apiKey, question, system);
     if (meta.answer) {
+      const record = usageRecord(usage, t0, { model: MODEL, fallback: false });
+      logUsage(question, langMode, record);
       return NextResponse.json({
         answer: meta.answer, steps: meta.steps,
         citations: citationsFor(meta.elections.sort((a, b) => a - b)),
         source: `Meta Model API · ${MODEL} · BigQuery electoral-hub-510410.elections.kr_precinct`,
-        model: MODEL, fallback: false,
+        model: MODEL, fallback: false, usage: record,
       });
     }
     // Meta failed to deliver (API error incl. exhausted credits, or no final
@@ -286,13 +326,16 @@ export async function POST(req: NextRequest) {
     console.error("agent falling back to Gemini:", fallbackReason);
     const gemini = await runGeminiLoop(question, system, TOOLS_SCHEMA);
     if (gemini.answer) {
+      const record = usageRecord(usage, t0, { model: GEMINI_MODEL, fallback: true });
+      logUsage(question, langMode, record);
       return NextResponse.json({
         answer: gemini.answer, steps: gemini.steps,
         citations: citationsFor(gemini.elections.sort((a, b) => a - b)),
         source: `Gemini (fallback) · ${GEMINI_MODEL} · BigQuery electoral-hub-510410.elections.kr_precinct`,
-        model: GEMINI_MODEL, fallback: true, fallback_reason: fallbackReason,
+        model: GEMINI_MODEL, fallback: true, fallback_reason: fallbackReason, usage: record,
       });
     }
+    logUsage(question, langMode, usageRecord(usage, t0, { model: "none", fallback: true, failed: true }));
     return NextResponse.json({
       error: "Both Meta and Gemini failed to answer.",
       meta_error: fallbackReason, gemini_error: gemini.error || "no answer",

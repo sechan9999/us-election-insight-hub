@@ -10,6 +10,7 @@
 import { BigQuery } from "@google-cloud/bigquery";
 import * as fs from "node:fs";
 import * as path from "node:path";
+import { recordBigQuery } from "./usage";
 
 const PROJECT = process.env.GOOGLE_CLOUD_PROJECT || "electoral-hub-510410";
 const TABLE = `\`${PROJECT}.elections.kr_precinct\``;
@@ -73,7 +74,12 @@ async function query(sql: string, params: Record<string, unknown> = {}): Promise
   const types: Record<string, string> = {};
   for (const [k, v] of Object.entries(params)) types[k] = typeof v === "number" ? "INT64" : "STRING";
   try {
-    const [rows] = await bq.query({ query: sql, params, types, maximumBytesBilled: MAX_BYTES });
+    // At runtime query() resolves to [rows, nextQuery, response] (job.js
+    // getQueryResults callback); the v9 typings declare only two elements.
+    const res = (await bq.query({ query: sql, params, types, maximumBytesBilled: MAX_BYTES })) as unknown[];
+    const rows = res[0];
+    const meta = (res[2] ?? {}) as { totalBytesProcessed?: string; cacheHit?: boolean };
+    recordBigQuery(meta.totalBytesProcessed, meta.cacheHit);
     return (rows as Row[]) || [];
   } catch (e) {
     throw new ToolError("BIGQUERY_ERROR", `BigQuery query failed: ${e instanceof Error ? e.message : e}`, "BigQuery 조회에 실패했습니다.");
