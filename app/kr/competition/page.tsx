@@ -312,8 +312,42 @@ export default async function CompetitionPage({
 }) {
   const lang = langFrom(await searchParams);
   const other: Lang = lang === 'ko' ? 'en' : 'ko';
+  // Structured data for the competition (no JSON-LD existed before
+  // 2026-12-08): lets search engines show it as an event with dates,
+  // organizer and sponsor. Entries opened 2026-11-03, close 2026-12-31.
+  const eventJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Event',
+    name: TITLE[lang],
+    description: DESCRIPTION[lang],
+    startDate: '2026-11-03',
+    endDate: '2026-12-31',
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OnlineEventAttendanceMode',
+    location: {
+      '@type': 'VirtualLocation',
+      url:
+        lang === 'ko'
+          ? 'https://app.ohmycodellc.com/kr/competition'
+          : 'https://app.ohmycodellc.com/en/competition',
+    },
+    organizer: {
+      '@type': 'Organization',
+      name: 'OhMyCode LLC',
+      url: 'https://ohmycodellc.com/',
+    },
+    sponsor: {
+      '@type': 'Organization',
+      name: 'JNC TV',
+      url: 'https://jnctv.com/',
+    },
+  };
   return (
     <div className="min-h-screen bg-neutral-950 text-neutral-100" lang={lang}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(eventJsonLd) }}
+      />
       <div className="mx-auto max-w-3xl px-4 py-8">
         <CountrySwitch lang={lang} active="kr" />
 

@@ -54,6 +54,12 @@ const CRAWLER_PATTERNS = [
 ];
 
 export function middleware(req: NextRequest) {
+  const { pathname } = req.nextUrl;
+  // /en has no homepage (the English home is /us); send visitors and
+  // crawlers there instead of a 404. /en/competition etc. are unaffected.
+  if (pathname === '/en' || pathname === '/en/') {
+    return NextResponse.redirect(new URL('/us', req.url));
+  }
   const ua = (req.headers.get('user-agent') || '').toLowerCase();
   if (!ua) return NextResponse.next();
   if (ALLOWED_BOTS.some((p) => ua.includes(p))) return NextResponse.next();

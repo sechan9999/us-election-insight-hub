@@ -62,5 +62,30 @@ export default async function USPage({
           : params.tab === 'polymarket'
             ? 'polymarket'
             : 'forecast';
-  return <USHubClient initialLang={initialLang} initialTab={initialTab} />;
+  return (
+    <>
+      <CompetitionBanner lang={initialLang} />
+      <USHubClient initialLang={initialLang} initialTab={initialTab} />
+    </>
+  );
+}
+
+// The root landing page (this /us board) is the site's highest-traffic
+// page and previously linked nowhere to the competition or the Korean
+// data — a banner here funnels that traffic to the open competition.
+function CompetitionBanner({ lang }: { lang: Lang }) {
+  const href =
+    lang === 'ko' ? '/kr/competition?lang=ko' : '/en/competition?lang=en';
+  return (
+    <div className="bg-neutral-950 px-4 pt-4 text-center">
+      <a
+        href={href}
+        className="inline-block rounded-full border border-amber-400/40 bg-amber-400/10 px-4 py-2 text-sm font-medium text-amber-300 hover:bg-amber-400/20"
+      >
+        {lang === 'ko'
+          ? '🏆 18–21대 대선 데이터 분석 컴피티션 — 접수 중 · 12월 31일 마감 →'
+          : '🏆 18th–21st Korean Presidential Election Data Analysis Competition — accepting entries until Dec 31 →'}
+      </a>
+    </div>
+  );
 }
