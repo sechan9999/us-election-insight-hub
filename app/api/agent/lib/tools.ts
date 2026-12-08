@@ -28,7 +28,7 @@ const SD: Record<string, string> = {
   강원: "강원특별자치도", 강원도: "강원특별자치도", 경기: "경기도",
   경남: "경상남도", 경북: "경상북도", 광주: "광주광역시",
   대구: "대구광역시", 대전: "대전광역시", 부산: "부산광역시",
-  서울: "서울특별시", 세종: "세종특별자치도", 울산: "울산광역시",
+  서울: "서울특별시", 세종: "세종특별자치시", 울산: "울산광역시",
   인천: "인천광역시", 전남: "전라남도", 전북: "전북특별자치도",
   전라북도: "전북특별자치도", 제주: "제주특별자치도",
   충남: "충청남도", 충북: "충청북도",
@@ -93,6 +93,45 @@ function normSido(sido?: string | null): string | undefined {
 
 export type Resolved = { key: string; published: string[]; mapping: string };
 
+type MapRow = { district_key: string; sido: string; sigungu: string; mapping_type: string };
+
+// Fallback when a sigungu name is not published as-is in this election, e.g.
+// "부천시" in 2012/2025 (published as 부천시소사구/오정구/원미구), "화성시" in 2025
+// (화성시갑/을), "청주" (청주시상당구 ... -> 청주시권). Rows come from district_map,
+// matched either by the harmonized key "sido|term" or by published sigungu
+// starting with the term. One distinct district_key -> resolved; several ->
+// ambiguous; none -> null. Pure, so it is unit-tested without BigQuery.
+export function pickFallback(rows: MapRow[]): { resolved: Resolved } | { ambiguous: string[] } | null {
+  if (!rows.length) return null;
+  const keys = [...new Set(rows.map((r) => r.district_key))].sort();
+  if (keys.length > 1) return { ambiguous: keys };
+  const published = [...new Set(rows.map((r) => `${r.sido}|${r.sigungu}`))].sort();
+  const mapping = rows.some((r) => r.mapping_type === "merged") ? "merged"
+    : rows.some((r) => r.mapping_type === "rename") ? "rename"
+    : published.length > 1 ? "merged" : "identical";
+  return { resolved: { key: keys[0], published, mapping } };
+}
+
+async function fallbackRows(election: number, term: string, sido?: string): Promise<MapRow[]> {
+  const sidoClause = sido ? "AND sido = @sido" : "";
+  const params: Record<string, unknown> = { election, term };
+  if (sido) params.sido = sido;
+  const rows = await query(
+    `SELECT DISTINCT district_key, sido, sigungu, mapping_type FROM ${MAP_TABLE}
+     WHERE election = @election ${sidoClause}
+       AND (district_key = CONCAT(sido, '|', @term) OR STARTS_WITH(sigungu, @term))`,
+    params,
+  );
+  return rows.map((r) => ({ district_key: str(r.district_key), sido: str(r.sido), sigungu: str(r.sigungu), mapping_type: str(r.mapping_type) }));
+}
+
+function ambiguousError(term: string, keys: string[]): ToolError {
+  return new ToolError("AMBIGUOUS_DISTRICT",
+    `"${term}" matches ${keys.length} districts; specify the sido.`,
+    `"${term}"에 해당하는 구역이 ${keys.length}개입니다. 시도를 함께 지정해 주세요.`,
+    keys);
+}
+
 export async function resolveDistrict(
   election: number,
   opts: { district_key?: string; sido?: string; sigungu?: string },
@@ -122,6 +161,9 @@ export async function resolveDistrict(
       { election, sido: sidoN, sigungu: opts.sigungu },
     );
     if (!rows.length) {
+      const fb = pickFallback(await fallbackRows(election, opts.sigungu, sidoN));
+      if (fb && "resolved" in fb) return fb.resolved;
+      if (fb) throw ambiguousError(opts.sigungu, fb.ambiguous);
       const sugg = await query(
         `SELECT DISTINCT sigungu FROM ${MAP_TABLE} WHERE election = @election AND sido = @sido ORDER BY sigungu LIMIT 50`,
         { election, sido: sidoN },
@@ -139,15 +181,24 @@ export async function resolveDistrict(
       { election, sigungu: opts.sigungu },
     );
     if (!rows.length) {
+      // A bare term that is also a sido short name (광주 = 광주광역시, not
+      // 경기도 광주시) must not be prefix-resolved to a sigungu elsewhere.
+      if (SD[opts.sigungu]) {
+        // 세종 is both: its only district is 세종특별자치시|세종특별자치시.
+        const self = pickFallback(await fallbackRows(election, SD[opts.sigungu], SD[opts.sigungu]));
+        if (self && "resolved" in self) return self.resolved;
+        throw new ToolError("AMBIGUOUS_DISTRICT",
+          `"${opts.sigungu}" is a sido name (${SD[opts.sigungu]}); name one of its districts, or give the sido for a same-named sigungu.`,
+          `"${opts.sigungu}"는 시도 이름(${SD[opts.sigungu]})이기도 합니다. 구·시·군을 지정하거나, 같은 이름의 시군구라면 시도를 함께 지정해 주세요.`,
+          [SD[opts.sigungu]]);
+      }
+      const fb = pickFallback(await fallbackRows(election, opts.sigungu));
+      if (fb && "resolved" in fb) return fb.resolved;
+      if (fb) throw ambiguousError(opts.sigungu, fb.ambiguous);
       throw new ToolError("NOT_FOUND", `No sigungu named "${opts.sigungu}" in election ${election}.`, `${election}대선에 "${opts.sigungu}" 구역이 없습니다.`);
     }
     const keys = [...new Set(rows.map((r) => str(r.district_key)))].sort();
-    if (keys.length > 1) {
-      throw new ToolError("AMBIGUOUS_DISTRICT",
-        `"${opts.sigungu}" matches ${keys.length} districts; specify the sido.`,
-        `"${opts.sigungu}"에 해당하는 구역이 ${keys.length}개입니다. 시도를 함께 지정해 주세요.`,
-        keys);
-    }
+    if (keys.length > 1) throw ambiguousError(opts.sigungu, keys);
     return { key: keys[0], published: [`${str(rows[0].sido)}|${opts.sigungu}`], mapping: "identical" };
   }
   throw new ToolError("DISTRICT_REQUIRED", "Give district_key, or sido + sigungu, or sigungu.", "district_key, 또는 시도+시군구, 또는 시군구를 지정해 주세요.");

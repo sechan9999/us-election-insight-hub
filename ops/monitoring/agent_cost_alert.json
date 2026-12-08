@@ -1,32 +1,28 @@
 {
-  "displayName": "/api/agent cost — rolling 24h over daily budget",
+  "displayName": "/api/agent cost — rolling 24h over $2",
   "documentation": {
-    "content": "Sum of agent_usage cost_usd over the last 24 hours. Budget: $1,800/year = $4.90/day. Warning at $3.50, critical at $4.90. Source: jsonPayload.cost_usd of event=agent_usage lines from Cloud Run service us-election-insight-hub.",
+    "content": "Sum of agent_usage cost_usd over the last 24 hours. Threshold set by the owner: $2/day (annual budget $1,800 = $4.90/day). Source: jsonPayload.cost_usd of event=agent_usage lines from Cloud Run service us-election-insight-hub.",
     "mimeType": "text/markdown"
   },
   "combiner": "OR",
   "conditions": [
     {
-      "displayName": "24h agent cost > $3.50 (warning)",
+      "displayName": "24h agent cost > $2",
       "conditionPrometheusQueryLanguage": {
-        "query": "sum(increase(logging_googleapis_com:user_agent_usage_cost_usd_sum[24h])) > 3.5",
+        "query": "sum(increase(logging_googleapis_com:user_agent_usage_cost_usd_sum[24h])) > 2",
         "duration": "0s",
         "evaluationInterval": "300s",
-        "alertRule": "AgentCostWarning",
-        "labels": { "severity": "warning" }
-      }
-    },
-    {
-      "displayName": "24h agent cost > $4.90 (critical)",
-      "conditionPrometheusQueryLanguage": {
-        "query": "sum(increase(logging_googleapis_com:user_agent_usage_cost_usd_sum[24h])) > 4.9",
-        "duration": "0s",
-        "evaluationInterval": "300s",
-        "alertRule": "AgentCostCritical",
-        "labels": { "severity": "critical" }
+        "alertRule": "AgentCostDaily",
+        "labels": {
+          "severity": "warning"
+        }
       }
     }
   ],
-  "alertStrategy": { "autoClose": "86400s" },
-  "notificationChannels": ["projects/electoral-hub-510410/notificationChannels/CHANNEL_ID"]
+  "alertStrategy": {
+    "autoClose": "86400s"
+  },
+  "notificationChannels": [
+    "projects/electoral-hub-510410/notificationChannels/CHANNEL_ID"
+  ]
 }

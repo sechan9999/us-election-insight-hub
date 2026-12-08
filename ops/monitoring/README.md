@@ -29,9 +29,9 @@ Log-based metrics count only entries written after the metric exists.
 
 ```
 gcloud beta monitoring channels create --type=email \
-  --display-name="agent cost" --channel-labels=email_address=tcgyver@jnctv.com --project=$P
+  --display-name="agent cost" --channel-labels=email_address=hkchun18@gmail.com --project=$P
 # copy the returned channel name into agent_cost_alert.json (notificationChannels)
 gcloud alpha monitoring policies create --policy-from-file=ops/monitoring/agent_cost_alert.json --project=$P
 ```
 
-The alert sums `cost_usd` over a rolling 24 hours (PromQL), warning at $3.50 and critical at $4.90 ($1,800 / 365).
+The alert sums `cost_usd` over a rolling 24 hours (PromQL) and fires above $2 (owner-set; the annual budget $1,800 allows $4.90/day).
