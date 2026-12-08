@@ -1,0 +1,23 @@
+# Distribution: cost per /api/agent request in USD (LLM + BigQuery when priced).
+# gcloud logging metrics create agent_usage_cost_usd --config-from-file=ops/monitoring/agent_usage_cost_usd.yaml --project=electoral-hub-510410
+description: "/api/agent cost per request, USD"
+filter: >-
+  resource.type="cloud_run_revision"
+  resource.labels.service_name="us-election-insight-hub"
+  jsonPayload.event="agent_usage"
+valueExtractor: EXTRACT(jsonPayload.cost_usd)
+labelExtractors:
+  model: EXTRACT(jsonPayload.model)
+metricDescriptor:
+  metricKind: DELTA
+  valueType: DISTRIBUTION
+  unit: "USD"
+  labels:
+    - key: model
+      valueType: STRING
+# 0.0001 .. ~1.0 USD per request
+bucketOptions:
+  exponentialBuckets:
+    numFiniteBuckets: 40
+    growthFactor: 1.26
+    scale: 0.0001

@@ -1,0 +1,30 @@
+name: agent-tests
+
+on:
+  pull_request:
+    paths:
+      - "app/api/agent/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/agent-tests.yml"
+  push:
+    branches: [main]
+    paths:
+      - "app/api/agent/**"
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Typecheck agent code
+        run: |
+          npx tsc --noEmit -p . 2>&1 | tee tsc.log || true
+          if grep -q "app/api/agent" tsc.log; then exit 1; fi
+      - name: Scope guard and usage tests
+        run: npm run test:agent

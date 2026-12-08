@@ -1,0 +1,17 @@
+# Distribution: end-to-end latency per /api/agent request.
+# gcloud logging metrics create agent_usage_latency_ms --config-from-file=ops/monitoring/agent_usage_latency_ms.yaml --project=electoral-hub-510410
+description: "/api/agent latency per request, ms"
+filter: >-
+  resource.type="cloud_run_revision"
+  resource.labels.service_name="us-election-insight-hub"
+  jsonPayload.event="agent_usage"
+valueExtractor: EXTRACT(jsonPayload.latency_ms)
+metricDescriptor:
+  metricKind: DELTA
+  valueType: DISTRIBUTION
+  unit: "ms"
+bucketOptions:
+  exponentialBuckets:
+    numFiniteBuckets: 30
+    growthFactor: 1.3
+    scale: 500

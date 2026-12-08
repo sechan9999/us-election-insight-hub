@@ -5,7 +5,8 @@
 // Auth mirrors /api/ask: Vertex AI with the Cloud Run service account.
 
 import { GoogleGenAI } from "@google/genai";
-import { TOOLS, type ToolResult } from "./tools";
+import { MAX_TOOL_CALLS, TOOLS, toolBudgetError, type ToolResult } from "./tools";
+import { recordModel, recordTool } from "./usage";
 
 const PROJECT = process.env.GOOGLE_CLOUD_PROJECT || "electoral-hub-510410";
 const LOCATION = process.env.GOOGLE_CLOUD_LOCATION || "us-central1";
@@ -81,6 +82,14 @@ export async function runGeminiLoop(
           temperature: 0,
         },
       });
+      // Thinking tokens are billed as output tokens.
+      const um = res.usageMetadata;
+      recordModel(MODEL, {
+        input: um?.promptTokenCount,
+        cached: um?.cachedContentTokenCount,
+        output: (um?.candidatesTokenCount ?? 0) + (um?.thoughtsTokenCount ?? 0),
+        reasoning: um?.thoughtsTokenCount,
+      });
       return res.candidates?.[0]?.content?.parts ?? [];
     }
 
@@ -102,11 +111,14 @@ export async function runGeminiLoop(
         const args = call.args;
         const fn = TOOLS[name];
         let result: ToolResult;
-        if (!fn) {
+        if (steps.length >= MAX_TOOL_CALLS) {
+        result = toolBudgetError();
+      } else if (!fn) {
           result = { ok: false, error: { code: "UNKNOWN_TOOL", message_en: `Unknown tool "${name}".`, message_ko: `알 수 없는 도구 "${name}"입니다.`, suggestions: [] } };
         } else {
           result = await fn(args);
         }
+        recordTool(result.ok);
         if (result.ok) {
           for (const c of result.citations as { election: number }[]) elections.add(c.election);
           steps.push({ tool: name, args, ok: true, data: result.data });
