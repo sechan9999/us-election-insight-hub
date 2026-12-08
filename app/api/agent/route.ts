@@ -245,16 +245,32 @@ async function runMetaLoop(apiKey: string, question: string, system: string): Pr
 // structured log line (Cloud Run -> Cloud Logging; sink to BigQuery for
 // daily cost). The question text is logged only when LOG_QUESTIONS=1;
 // otherwise only its hash and length.
+// Flat numeric fields so log-based metrics can extract them directly,
+// e.g. EXTRACT(jsonPayload.cost_usd). One line per request: the sum over
+// every model call in the loop (including a Gemini fallback).
 function usageRecord(u: Usage, t0: number, extra: Record<string, unknown>) {
+  const c = costUsd(u);
+  const sum = (k: "input_tokens" | "cached_input_tokens" | "output_tokens" | "reasoning_tokens") =>
+    Object.values(u.models).reduce((a, m) => a + m[k], 0);
   return {
     latency_ms: Date.now() - t0,
-    models: u.models,
+    model_calls: Object.values(u.models).reduce((a, m) => a + m.calls, 0),
+    input_tokens: sum("input_tokens"),
+    cached_input_tokens: sum("cached_input_tokens"),
+    output_tokens: sum("output_tokens"),
+    reasoning_tokens: sum("reasoning_tokens"),
     tool_calls: u.tool_calls,
     tool_errors: u.tool_errors,
     bq_queries: u.bq_queries,
     bq_cache_hits: u.bq_cache_hits,
     bq_bytes_processed: u.bq_bytes_processed,
-    cost_usd: costUsd(u),
+    // cost_usd is always a number: LLM cost plus BigQuery cost when priced.
+    // cost_complete=false marks a line where some part had no price set.
+    cost_usd: Math.round(((c.llm ?? 0) + (c.bigquery ?? 0)) * 1e6) / 1e6,
+    cost_llm_usd: c.llm,
+    cost_bq_usd: c.bigquery,
+    cost_complete: c.total !== null,
+    models: u.models,
     ...extra,
   };
 }
