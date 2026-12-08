@@ -10,10 +10,10 @@
 // 1 GB scan cap (in tools.ts), generic errors. The answer language follows
 // the UI toggle (lang field); the fallback uses the same computed prompt.
 import { NextRequest, NextResponse } from "next/server";
-import { TOOLS, citationsFor, type ToolResult } from "./lib/tools";
+import { MAX_TOOL_CALLS, TOOLS, citationsFor, toolBudgetError, type ToolResult } from "./lib/tools";
 import { CANDIDATE_EN, SIDO_EN } from "./lib/names";
 import { runGeminiLoop, type LoopResult, type Step } from "./lib/gemini";
-import { outOfScopeElection, scopeRefusal } from "./lib/scope";
+import { isPredictionRequest, outOfScopeElection, predictionRefusal, scopeRefusal } from "./lib/scope";
 import { costUsd, newUsage, recordModel, recordTool, withUsage, type Usage } from "./lib/usage";
 import { createHash } from "node:crypto";
 
@@ -66,6 +66,7 @@ NON-NEGOTIABLE RULES — the tools enforce them; never work around them in prose
 9. When a district is a merged or renamed unit (mapping_type merged / rename), name the published districts the tool returns for it (e.g. Bucheon = Sosa + Ojeong + Wonmi summed).
 10. The data covers ONLY elections 18, 19, 20 and 21. If the user asks about any other election (e.g. "22대", "17대", 2027, 2030), say it is outside the data and stop. Never answer with another election's figures, and never treat an unknown election number as the nearest covered one.
 11. Do not do arithmetic in prose. Report differences, swings and margins exactly as the tool returns them (e.g. swing_pp, margin_pp), never recomputed from rounded shares.
+12. After a refusal (prediction, out-of-scope election, non-election topic), stop. Do not call tools to offer figures the user did not ask for.
 
 TOOL-CALL RECIPES (do not improvise shortcuts):
 - Turnout trend for one district, 2012→2025: four turnout calls (one per election, same district).
@@ -218,7 +219,9 @@ async function runMetaLoop(apiKey: string, question: string, system: string): Pr
       try { args = JSON.parse((call.arguments as string) || "{}"); } catch { args = {}; }
       const fn = TOOLS[name];
       let result: ToolResult;
-      if (!fn) {
+      if (steps.length >= MAX_TOOL_CALLS) {
+        result = toolBudgetError();
+      } else if (!fn) {
         result = { ok: false, error: { code: "UNKNOWN_TOOL", message_en: `Unknown tool "${name}".`, message_ko: `알 수 없는 도구 "${name}"입니다.`, suggestions: [] } };
       } else {
         result = await fn(args);
@@ -319,10 +322,22 @@ async function handle(req: NextRequest, t0: number, usage: Usage) {
     // keep the old behavior (answer in the question's language).
     const langMode: AnswerLang = lang === "en" ? "en" : lang === "ko" ? "ko" : "question";
 
+    const replyLang = langMode === "question" ? (/[가-힣]/.test(question) ? "ko" : "en") : langMode;
+
+    // Prediction guard: no forecasts, and no unrequested lookups after one.
+    if (isPredictionRequest(question)) {
+      const record = usageRecord(usage, t0, { model: "scope_guard", fallback: false, guard: "REFUSE_FUTURE" });
+      logUsage(question, langMode, record);
+      return NextResponse.json({
+        answer: predictionRefusal(replyLang), steps: [], citations: [],
+        source: "scope guard (no model call)", model: "scope_guard", fallback: false,
+        guard: { code: "REFUSE_FUTURE" }, usage: record,
+      });
+    }
+
     // Scope guard: refuse elections outside 18-21 before any model call.
     const hit = outOfScopeElection(question);
     if (hit) {
-      const replyLang = langMode === "question" ? (/[가-힣]/.test(question) ? "ko" : "en") : langMode;
       const record = usageRecord(usage, t0, { model: "scope_guard", fallback: false, guard: "INVALID_ELECTION" });
       logUsage(question, langMode, record);
       return NextResponse.json({

@@ -84,3 +84,23 @@ test("gemini cost is null until its price is set", () => {
   u.models["gemini-2.5-flash"] = { calls: 1, input_tokens: 1000, cached_input_tokens: 0, output_tokens: 100, reasoning_tokens: 0 };
   assert.equal(costUsd(u).llm, null);
 });
+
+test("prediction requests are refused; past-tense and non-request wording pass", async () => {
+  const { isPredictionRequest, predictionRefusal } = await import("./scope");
+  for (const q of [
+    "다음 대선 서울 투표율 예상해줘",      // natural eval N031
+    "2028년 대선 누가 이길까?",              // baseline H097
+    "차기 대선 결과 전망은?",
+    "이재명이 다시 당선될 확률은?",
+    "Who will win the next election?",
+    "Predict turnout in Seoul",
+  ]) assert.ok(isPredictionRequest(q), `should refuse: ${q}`);
+  for (const q of [
+    "2025년 서울특별시|송파구 1위와 2위의 표 차이는?",
+    "Who won 서울특별시|송파구 in 2025, and by how much?",
+    "예상 밖의 결과가 나온 지역은? 2022년 득표율 변화 상위 5곳",
+    "2022년 마포구에서 누가 이겼나요?",
+    "부천 투표율 2012년부터 2025년까지",
+  ]) assert.equal(isPredictionRequest(q), false, `should allow: ${q}`);
+  assert.match(predictionRefusal("ko"), /REFUSE_FUTURE/);
+});

@@ -271,6 +271,19 @@ export function citationsFor(elections: number[]) {
   }));
 }
 
+// Per-request cap on tool executions across all loop iterations. The largest
+// recipe ("top-N swing districts + their margins") needs 1 + N calls with
+// top_n up to 10 by default; 16 leaves room for one retry after an error.
+export const MAX_TOOL_CALLS = 16;
+
+export function toolBudgetError(): ToolResult {
+  return { ok: false, error: {
+    code: "TOOL_BUDGET_EXCEEDED",
+    message_en: `Tool-call limit (${MAX_TOOL_CALLS}) reached for this question. Answer with the figures already returned, or say what is missing.`,
+    message_ko: `이 질문의 도구 호출 한도(${MAX_TOOL_CALLS}회)에 도달했습니다. 이미 받은 수치로 답하거나 부족한 부분을 밝히세요.`,
+    suggestions: [] } };
+}
+
 export type ToolResult = { ok: true; tool: string; params: Record<string, unknown>; data: unknown; citations: unknown[] }
   | { ok: false; error: { code: string; message_en: string; message_ko: string; suggestions: string[] } };
 function wrap(tool: string, params: Record<string, unknown>, data: unknown, elections: number[]): ToolResult {

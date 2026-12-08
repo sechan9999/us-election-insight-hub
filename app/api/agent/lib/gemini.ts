@@ -5,7 +5,7 @@
 // Auth mirrors /api/ask: Vertex AI with the Cloud Run service account.
 
 import { GoogleGenAI } from "@google/genai";
-import { TOOLS, type ToolResult } from "./tools";
+import { MAX_TOOL_CALLS, TOOLS, toolBudgetError, type ToolResult } from "./tools";
 import { recordModel, recordTool } from "./usage";
 
 const PROJECT = process.env.GOOGLE_CLOUD_PROJECT || "electoral-hub-510410";
@@ -111,7 +111,9 @@ export async function runGeminiLoop(
         const args = call.args;
         const fn = TOOLS[name];
         let result: ToolResult;
-        if (!fn) {
+        if (steps.length >= MAX_TOOL_CALLS) {
+        result = toolBudgetError();
+      } else if (!fn) {
           result = { ok: false, error: { code: "UNKNOWN_TOOL", message_en: `Unknown tool "${name}".`, message_ko: `알 수 없는 도구 "${name}"입니다.`, suggestions: [] } };
         } else {
           result = await fn(args);

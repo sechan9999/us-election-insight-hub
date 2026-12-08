@@ -39,6 +39,44 @@ export function outOfScopeElection(question: string): ScopeHit | null {
   return null;
 }
 
+// Prediction requests. The data holds official past results only, so a
+// forecast is refused before the model runs (natural eval N031 "다음 대선 서울
+// 투표율 예상해줘" refused in prose, then made 13 tool calls listing past
+// figures nobody asked for). Phrased as requests, so "예상 밖의 결과" or a
+// past-tense "이겼나요" does not match.
+const PREDICT = [
+  /예상해|예측해|예측\s*(?:치|값)|전망해|전망은|예상\s*(?:치|값)/,
+  /누가\s*이길|이길\s*(?:까|것|확률)|승리할\s*(?:까|것|확률)|당선될\s*(?:까|것|확률)/,
+  /다음\s*대선|차기\s*대선/,
+  /\b(?:predict|forecast|projection)\b/i,
+  /\bwho\s+will\s+win\b|\bwill\s+\S+(?:\s+\S+)?\s+win\b|\bnext\s+(?:presidential\s+)?election\b/i,
+];
+
+export function isPredictionRequest(question: string): boolean {
+  return PREDICT.some((re) => re.test(question));
+}
+
+export function predictionRefusal(lang: "ko" | "en"): string {
+  if (lang === "ko") {
+    return [
+      "**짧은 답변:** 이 에이전트는 공식 발표된 과거 개표 결과만 다루므로 예측이나 전망은 제공하지 않습니다.",
+      "",
+      "- 자료가 있는 선거: 18대(2012), 19대(2017), 20대(2022), 21대(2025) 대통령선거",
+      "- 과거 수치가 필요하면 지역과 선거를 지정해 다시 질문해 주세요.",
+      "",
+      "코드: REFUSE_FUTURE",
+    ].join("\n");
+  }
+  return [
+    "**Short answer:** This agent reports official past results only, so it gives no prediction or forecast.",
+    "",
+    "- Elections covered: the 18th (2012), 19th (2017), 20th (2022) and 21st (2025) presidential elections",
+    "- For past figures, ask again with a district and an election.",
+    "",
+    "Code: REFUSE_FUTURE",
+  ].join("\n");
+}
+
 export function scopeRefusal(hit: ScopeHit, lang: "ko" | "en"): string {
   const label = hit.kind === "number"
     ? (lang === "ko" ? `${hit.value}대 대선` : `election ${hit.value}`)
