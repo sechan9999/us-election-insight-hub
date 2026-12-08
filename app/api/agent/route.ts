@@ -16,6 +16,7 @@ import { runGeminiLoop, type LoopResult, type Step } from "./lib/gemini";
 import { isPredictionRequest, outOfScopeElection, predictionRefusal, scopeRefusal } from "./lib/scope";
 import { costUsd, newUsage, recordModel, recordTool, withUsage, type Usage } from "./lib/usage";
 import { createHash } from "node:crypto";
+import { shareSecret, signShare } from "./lib/share";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -291,6 +292,20 @@ function logUsage(question: string, lang: string, record: Record<string, unknown
   console.log(JSON.stringify(entry));
 }
 
+// Signed token for a permalink or a wrong-figure report (lib/share.ts).
+// Absent when AGENT_SHARE_SECRET is unset; the UI then hides both buttons.
+function shareToken(question: string, lang: string, b: {
+  answer: string; steps?: unknown[]; citations?: unknown[]; model: string; source: string; fallback: boolean;
+}): string | undefined {
+  const secret = shareSecret();
+  if (!secret) return undefined;
+  return signShare({
+    v: 1, question, lang, answer: b.answer, steps: b.steps ?? [], citations: b.citations ?? [],
+    model: b.model, source: b.source, fallback: b.fallback,
+    created_at: new Date().toISOString(), revision: process.env.K_REVISION ?? null,
+  }, secret);
+}
+
 export async function POST(req: NextRequest) {
   const t0 = Date.now();
   const usage = newUsage();
@@ -328,10 +343,12 @@ async function handle(req: NextRequest, t0: number, usage: Usage) {
     if (isPredictionRequest(question)) {
       const record = usageRecord(usage, t0, { model: "scope_guard", fallback: false, guard: "REFUSE_FUTURE" });
       logUsage(question, langMode, record);
+      const answer = predictionRefusal(replyLang);
+      const source = "scope guard (no model call)";
       return NextResponse.json({
-        answer: predictionRefusal(replyLang), steps: [], citations: [],
-        source: "scope guard (no model call)", model: "scope_guard", fallback: false,
+        answer, steps: [], citations: [], source, model: "scope_guard", fallback: false,
         guard: { code: "REFUSE_FUTURE" }, usage: record,
+        share_token: shareToken(question, replyLang, { answer, model: "scope_guard", source, fallback: false }),
       });
     }
 
@@ -340,10 +357,12 @@ async function handle(req: NextRequest, t0: number, usage: Usage) {
     if (hit) {
       const record = usageRecord(usage, t0, { model: "scope_guard", fallback: false, guard: "INVALID_ELECTION" });
       logUsage(question, langMode, record);
+      const answer = scopeRefusal(hit, replyLang);
+      const source = "scope guard (no model call)";
       return NextResponse.json({
-        answer: scopeRefusal(hit, replyLang), steps: [], citations: [],
-        source: "scope guard (no model call)", model: "scope_guard", fallback: false,
+        answer, steps: [], citations: [], source, model: "scope_guard", fallback: false,
         guard: { code: "INVALID_ELECTION", matched: hit.text }, usage: record,
+        share_token: shareToken(question, replyLang, { answer, model: "scope_guard", source, fallback: false }),
       });
     }
 
@@ -353,11 +372,12 @@ async function handle(req: NextRequest, t0: number, usage: Usage) {
     if (meta.answer) {
       const record = usageRecord(usage, t0, { model: MODEL, fallback: false });
       logUsage(question, langMode, record);
+      const citations = citationsFor(meta.elections.sort((a, b) => a - b));
+      const source = `Meta Model API · ${MODEL} · BigQuery electoral-hub-510410.elections.kr_precinct`;
       return NextResponse.json({
-        answer: meta.answer, steps: meta.steps,
-        citations: citationsFor(meta.elections.sort((a, b) => a - b)),
-        source: `Meta Model API · ${MODEL} · BigQuery electoral-hub-510410.elections.kr_precinct`,
+        answer: meta.answer, steps: meta.steps, citations, source,
         model: MODEL, fallback: false, usage: record,
+        share_token: shareToken(question, replyLang, { answer: meta.answer, steps: meta.steps, citations, model: MODEL, source, fallback: false }),
       });
     }
     // Meta failed to deliver (API error incl. exhausted credits, or no final
@@ -368,11 +388,12 @@ async function handle(req: NextRequest, t0: number, usage: Usage) {
     if (gemini.answer) {
       const record = usageRecord(usage, t0, { model: GEMINI_MODEL, fallback: true });
       logUsage(question, langMode, record);
+      const citations = citationsFor(gemini.elections.sort((a, b) => a - b));
+      const source = `Gemini (fallback) · ${GEMINI_MODEL} · BigQuery electoral-hub-510410.elections.kr_precinct`;
       return NextResponse.json({
-        answer: gemini.answer, steps: gemini.steps,
-        citations: citationsFor(gemini.elections.sort((a, b) => a - b)),
-        source: `Gemini (fallback) · ${GEMINI_MODEL} · BigQuery electoral-hub-510410.elections.kr_precinct`,
+        answer: gemini.answer, steps: gemini.steps, citations, source,
         model: GEMINI_MODEL, fallback: true, fallback_reason: fallbackReason, usage: record,
+        share_token: shareToken(question, replyLang, { answer: gemini.answer, steps: gemini.steps, citations, model: GEMINI_MODEL, source, fallback: true }),
       });
     }
     logUsage(question, langMode, usageRecord(usage, t0, { model: "none", fallback: true, failed: true }));
