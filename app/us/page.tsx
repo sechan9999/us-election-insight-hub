@@ -11,8 +11,8 @@ const TITLES: Record<Lang, string> = {
   en: 'US Election Insights Hub — 2026 US Midterm Results',
 };
 const DESCRIPTIONS: Record<Lang, string> = {
-  ko: '2026 미국 중간선거 결과: 민주당이 상·하원 동시 탈환. 상원 56 대 44(무소속 2명 포함), 하원 최소 259석(AP, 3석 미확정), 주지사 30 대 20. 추적한 상원 13개 경주 전부 확정. 선거 전 예측(40,000회 시뮬레이션)은 기록으로 보관.',
-  en: '2026 US midterm results: Democrats won the Senate and House. Senate 56–44 (incl. 2 independents), House at least 259 (AP, 3 uncalled), governors 30–20. All 13 tracked Senate races called. The pre-election forecast (40,000 simulations) is kept as a record.',
+  ko: '2026 미국 중간선거 결과: 민주당이 상·하원 동시 탈환. 상원 56 대 44(무소속 2명 포함), 하원 최소 259석(AP, 2석 미확정), 주지사 30 대 20. 추적한 상원 13개 경주 전부 확정. 선거 전 예측(40,000회 시뮬레이션)은 기록으로 보관.',
+  en: '2026 US midterm results: Democrats won the Senate and House. Senate 56–44 (incl. 2 independents), House at least 259 (AP, 2 uncalled), governors 30–20. All 13 tracked Senate races called. The pre-election forecast (40,000 simulations) is kept as a record.',
 };
 
 function langFrom(params: SearchParams): Lang {

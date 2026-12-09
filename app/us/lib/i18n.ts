@@ -303,8 +303,8 @@ const S = {
   finalTitle: { ko: '최종 결과', en: 'Final results' },
   finalAsOf: { ko: '2026년 11월 28일 기준 · AP·NYT 판정', en: 'As of November 28, 2026 · AP and NYT calls' },
   finalNote: {
-    ko: '하원 3석은 아직 미확정이라 최종 의석은 더 늘어날 수 있습니다. 개표 수치는 인증 전 잠정치이며, 인증되는 대로 교체합니다.',
-    en: 'Three House seats are still uncalled, so the final total can still rise. Vote counts are interim until certification and will be replaced as states certify.',
+    ko: '하원 2석은 아직 미확정이라 최종 의석은 더 늘어날 수 있습니다. 개표 수치는 인증 전 잠정치이며, 인증되는 대로 교체합니다.',
+    en: 'Two House seats are still uncalled, so the final total can still rise. Vote counts are interim until certification and will be replaced as states certify.',
   },
   finalSenateLabel: { ko: '상원', en: 'Senate' },
   finalHouseLabel: { ko: '하원', en: 'House' },
@@ -327,8 +327,8 @@ const S = {
     en: 'Seat 259: Tennessee 4th, Broderick, called Nov 24, by fewer than 400 votes',
   },
   finalHouseUncalled: {
-    ko: '미확정 3석: 미네소타 1선거구(존슨, 324표 차 — 11월 30일부터 재검표) · 루이지애나 5선거구(결선 12월 12일) · 루이지애나 6선거구(결선 12월 12일)',
-    en: 'Uncalled (3): Minnesota 1st (Johnson, +324 votes — hand recount from Nov 30) · Louisiana 5th (runoff Dec 12) · Louisiana 6th (runoff Dec 12)',
+    ko: '미확정 2석: 루이지애나 5선거구(결선 12월 12일) · 루이지애나 6선거구(결선 12월 12일). 미네소타 1선거구 재검표 인증(12월 8일): 존슨 163,154표(49.58%), 핀스타드 162,837표(49.49%), 317표 차',
+    en: 'Uncalled (2): Louisiana 5th (runoff Dec 12) · Louisiana 6th (runoff Dec 12). Minnesota 1st recount certified (Dec 8): Johnson 163,154 (49.58%), Finstad 162,837 (49.49%), +317 votes',
   },
   finalGovSub: {
     ko: '36개 주 중 민주당 24곳 승리 · 2010년 이후 첫 민주당 다수',
