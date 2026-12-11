@@ -99,6 +99,20 @@ test("NOT_FOUND: an unknown district key", async () => {
   assert.equal(r.error.code, "NOT_FOUND");
 });
 
+test("NOT_FOUND: a made-up sigungu gets no suggestions, so there is nothing to retry with", async () => {
+  const r = await call("turnout", { election: 21, sido: "서울특별시", sigungu: "없는구" });
+  assert.equal(r.ok, false);
+  assert.equal(r.error.code, "NOT_FOUND");
+  assert.deepEqual(r.error.suggestions, []);
+});
+
+test("NOT_FOUND: a one-character typo suggests only the close spelling", async () => {
+  const r = await call("turnout", { election: 21, sido: "서울특별시", sigungu: "종루구" });
+  assert.equal(r.ok, false);
+  assert.equal(r.error.code, "NOT_FOUND");
+  assert.deepEqual(r.error.suggestions, ["종로구"]);
+});
+
 test("INVALID_ELECTION: election 22 is refused by the tool too", async () => {
   const r = await call("turnout", { election: 22, district_key: JONGNO });
   assert.equal(r.ok, false);

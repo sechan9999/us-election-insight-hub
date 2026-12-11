@@ -152,8 +152,8 @@ export function route(o: QueryOptions): Record<string, unknown>[] {
       .map(({ district_key, sido, sigungu, mapping_type }) => ({ district_key, sido, sigungu, mapping_type })));
   }
   // 4. sigungu suggestions for NOT_FOUND
-  if (/SELECT DISTINCT sigungu FROM \S*district_map\S* WHERE election = @election AND sido = @sido ORDER BY sigungu LIMIT 50/.test(sql)) {
-    return [...new Set(MAP.filter((m) => m.election === el && m.sido === p(o, "sido")).map((m) => m.sigungu))].sort().slice(0, 50).map((sigungu) => ({ sigungu }));
+  if (/SELECT DISTINCT sigungu FROM \S*district_map\S* WHERE election = @election AND sido = @sido ORDER BY sigungu(?: LIMIT \d+)?$/.test(sql.trim())) {
+    return [...new Set(MAP.filter((m) => m.election === el && m.sido === p(o, "sido")).map((m) => m.sigungu))].sort().map((sigungu) => ({ sigungu }));
   }
   // 5. resolveDistrict by bare sigungu
   if (/SELECT DISTINCT district_key, sido FROM \S*district_map\S* WHERE election = @election AND sigungu = @sigungu/.test(sql)) {

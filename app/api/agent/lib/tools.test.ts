@@ -1,7 +1,7 @@
 // Run: npm run test:agent
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { pickFallback } from "./tools";
+import { closeMatches, pickFallback } from "./tools";
 
 const row = (district_key: string, sido: string, sigungu: string, mapping_type = "merged") =>
   ({ district_key, sido, sigungu, mapping_type });
@@ -41,4 +41,23 @@ test("no rows -> null (caller raises NOT_FOUND)", () => {
 test("single identical row keeps identical mapping", () => {
   const fb = pickFallback([row("세종특별자치시|세종특별자치시", "세종특별자치시", "세종특별자치시", "identical")]);
   assert.ok(fb && "resolved" in fb && fb.resolved.mapping === "identical");
+});
+
+const SEOUL = ["강남구", "강동구", "강북구", "강서구", "관악구", "광진구", "구로구", "금천구", "노원구", "도봉구",
+  "동대문구", "동작구", "마포구", "서대문구", "서초구", "성동구", "성북구", "송파구", "양천구", "영등포구",
+  "용산구", "은평구", "종로구", "중구", "중랑구"];
+
+test("closeMatches: a made-up name matches nothing", () => {
+  assert.deepEqual(closeMatches("없는구", SEOUL), []);
+  assert.deepEqual(closeMatches("테스트구", SEOUL), []);
+});
+
+test("closeMatches: a one-character typo matches its district only", () => {
+  assert.deepEqual(closeMatches("종루구", SEOUL), ["종로구"]);
+  assert.deepEqual(closeMatches("마표구", SEOUL), ["마포구"]);
+});
+
+test("closeMatches: a missing suffix or space still matches", () => {
+  assert.deepEqual(closeMatches("영등포", SEOUL), ["영등포구"]);
+  assert.deepEqual(closeMatches("서대문 구", SEOUL), ["서대문구"]);
 });

@@ -80,7 +80,7 @@ TOOL-CALL RECIPES (do not improvise shortcuts):
 ERROR HANDLING (use the tool's error, do not improvise):
 - AMBIGUOUS_DISTRICT (a bare sigungu matching several districts): list the options and ask the user for the province (sido).
 - PRECINCT_NOT_FOUND: do NOT silently answer with the district figure. Say no precinct with that name was found in that district; offer the district figure only as a clearly-labelled level change, if the user accepts.
-- NOT_FOUND (unknown district/candidate): retry once with a suggested canonical value from the tool, then stop and ask if that still fails.
+- NOT_FOUND (unknown district/candidate): the tool's suggestions list only close spellings of the name asked for. If it lists one, retry once with it and say which name you used. If the list is empty, do not query another district, a wider area or a guessed name: say the name was not found and ask the user to check it. Stop and ask if the retry also fails.
 - District aggregates sum ALL unit types in the district (regular precincts, early-vote and special rows). That is why district totals reproduce the published turnouts.
 
 ANSWER FORMAT: short answer first (the figure + its level + election), then the supporting tool figures, then the archive-index citation. Keep units explicit: votes, share (%), turnout (%), swing (percentage points, pp).`;

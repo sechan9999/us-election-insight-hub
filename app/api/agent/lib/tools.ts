@@ -101,6 +101,37 @@ type MapRow = { district_key: string; sido: string; sigungu: string; mapping_typ
 // matched either by the harmonized key "sido|term" or by published sigungu
 // starting with the term. One distinct district_key -> resolved; several ->
 // ambiguous; none -> null. Pure, so it is unit-tested without BigQuery.
+// Suggestions for an unknown sigungu: only names that look like a misspelling
+// of what was asked (one character off, or sharing the name's stem). A made-up
+// name gets none, so the agent stops and asks instead of trying another district.
+function editDistance(a: string, b: string): number {
+  const prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    let diag = prev[0];
+    prev[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const up = prev[j];
+      prev[j] = Math.min(prev[j] + 1, prev[j - 1] + 1, diag + (a[i - 1] === b[j - 1] ? 0 : 1));
+      diag = up;
+    }
+  }
+  return prev[b.length];
+}
+
+const stem = (name: string) => name.replace(/\s+/g, "").replace(/(시|군|구)$/, "");
+
+export function closeMatches(term: string, names: string[]): string[] {
+  const t = term.replace(/\s+/g, "");
+  const ts = stem(t);
+  const exact = names.filter((n) => n.replace(/\s+/g, "") === t);
+  if (exact.length) return [...new Set(exact)].sort();
+  return [...new Set(names)].filter((n) => {
+    const ns = stem(n);
+    if (editDistance(t, n) <= 1) return true;
+    return ts.length >= 2 && ns.length >= 2 && (ns.includes(ts) || ts.includes(ns));
+  }).sort();
+}
+
 export function pickFallback(rows: MapRow[]): { resolved: Resolved } | { ambiguous: string[] } | null {
   if (!rows.length) return null;
   const keys = [...new Set(rows.map((r) => r.district_key))].sort();
@@ -165,13 +196,13 @@ export async function resolveDistrict(
       if (fb && "resolved" in fb) return fb.resolved;
       if (fb) throw ambiguousError(opts.sigungu, fb.ambiguous);
       const sugg = await query(
-        `SELECT DISTINCT sigungu FROM ${MAP_TABLE} WHERE election = @election AND sido = @sido ORDER BY sigungu LIMIT 50`,
+        `SELECT DISTINCT sigungu FROM ${MAP_TABLE} WHERE election = @election AND sido = @sido ORDER BY sigungu`,
         { election, sido: sidoN },
       );
       throw new ToolError("NOT_FOUND",
         `No sigungu "${opts.sigungu}" in ${sidoN} for election ${election}.`,
         `${election}대선 ${sidoN}에 "${opts.sigungu}" 구역이 없습니다.`,
-        sugg.map((r) => str(r.sigungu)));
+        closeMatches(opts.sigungu, sugg.map((r) => str(r.sigungu))));
     }
     return { key: str(rows[0].district_key), published: [`${sidoN}|${opts.sigungu}`], mapping: str(rows[0].mapping_type) };
   }
