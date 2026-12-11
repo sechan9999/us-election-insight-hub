@@ -7,10 +7,16 @@ on:
       - "package.json"
       - "package-lock.json"
       - ".github/workflows/agent-tests.yml"
+      - "tests/agent/**"
+      - "evals/**"
+      - "scripts/agent-*.ts"
   push:
     branches: [main]
     paths:
       - "app/api/agent/**"
+      - "tests/agent/**"
+      - "evals/**"
+      - "scripts/agent-*.ts"
 
 jobs:
   unit:
@@ -25,6 +31,8 @@ jobs:
       - name: Typecheck agent code
         run: |
           npx tsc --noEmit -p . 2>&1 | tee tsc.log || true
-          if grep -q "app/api/agent" tsc.log; then exit 1; fi
+          if grep -qE "app/api/agent|tests/agent|scripts/agent-" tsc.log; then exit 1; fi
       - name: Scope guard and usage tests
         run: npm run test:agent
+      - name: Offline route, tool and eval-set tests (no network, no model spend)
+        run: npm run test:agent:offline
