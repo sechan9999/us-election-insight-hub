@@ -176,9 +176,26 @@ export async function resolveDistrict(
       { election, district_key: opts.district_key },
     );
     if (!rows.length) {
+      // A near-miss key such as "충청북도|청주시" for "충청북도|청주시권": resolve it the
+      // same way a sido + sigungu lookup would, else suggest close keys in that sido.
+      const [rawSido, term] = opts.district_key.split("|");
+      const sidoN = rawSido ? normSido(rawSido) : undefined;
+      let sugg: string[] = [];
+      if (sidoN && term) {
+        const fb = pickFallback(await fallbackRows(election, term, sidoN));
+        if (fb && "resolved" in fb) return fb.resolved;
+        if (fb) throw ambiguousError(term, fb.ambiguous);
+        const keys = await query(
+          `SELECT DISTINCT district_key FROM ${MAP_TABLE} WHERE election = @election AND sido = @sido ORDER BY district_key`,
+          { election, sido: sidoN },
+        );
+        const bySigungu = new Map(keys.map((r) => [str(r.district_key).split("|")[1] ?? "", str(r.district_key)]));
+        sugg = closeMatches(term, [...bySigungu.keys()]).map((g) => bySigungu.get(g)!);
+      }
       throw new ToolError("NOT_FOUND",
         `No district with key "${opts.district_key}" in election ${election}. Keys look like "경기도|부천시" (sido|sigungu of the mapped unit).`,
-        `${election}대선에 "${opts.district_key}" 키의 구역이 없습니다. 키는 "경기도|부천시" 형식(시도|비교단위)입니다.`);
+        `${election}대선에 "${opts.district_key}" 키의 구역이 없습니다. 키는 "경기도|부천시" 형식(시도|비교단위)입니다.`,
+        sugg);
     }
     const published = [...new Set(rows.map((r) => `${str(r.sido)}|${str(r.sigungu)}`))].sort();
     const mapping = rows.some((r) => r.mapping_type === "merged") ? "merged"

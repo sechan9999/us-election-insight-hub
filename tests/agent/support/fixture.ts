@@ -155,6 +155,10 @@ export function route(o: QueryOptions): Record<string, unknown>[] {
   if (/SELECT DISTINCT sigungu FROM \S*district_map\S* WHERE election = @election AND sido = @sido ORDER BY sigungu(?: LIMIT \d+)?$/.test(sql.trim())) {
     return [...new Set(MAP.filter((m) => m.election === el && m.sido === p(o, "sido")).map((m) => m.sigungu))].sort().map((sigungu) => ({ sigungu }));
   }
+  // 4b. district_key suggestions for a near-miss key
+  if (/SELECT DISTINCT district_key FROM \S*district_map\S* WHERE election = @election AND sido = @sido ORDER BY district_key$/.test(sql.trim())) {
+    return [...new Set(MAP.filter((m) => m.election === el && m.sido === p(o, "sido")).map((m) => m.district_key))].sort().map((district_key) => ({ district_key }));
+  }
   // 5. resolveDistrict by bare sigungu
   if (/SELECT DISTINCT district_key, sido FROM \S*district_map\S* WHERE election = @election AND sigungu = @sigungu/.test(sql)) {
     return distinct(MAP.filter((m) => m.election === el && m.sigungu === p(o, "sigungu")).map(({ district_key, sido }) => ({ district_key, sido })));
