@@ -16,7 +16,9 @@
     "calibrate:regions": "python3 scripts/calibrate-regions.py",
     "simulate:election-night": "npx tsx scripts/simulate-election-night.ts",
     "test:agent": "tsx --test app/api/agent/lib/*.test.ts",
-    "smoke:agent": "tsx scripts/agent-smoke.ts"
+    "smoke:agent": "tsx scripts/agent-smoke.ts",
+    "test:agent:offline": "node --import ./tests/agent/support/register.mjs --test \"tests/agent/*.test.ts\"",
+    "eval:agent:dry": "tsx scripts/agent-smoke.ts --set evals/agent_eval_full.jsonl --dry-run"
   },
   "dependencies": {
     "@google-cloud/bigquery": "^9.2.0",
