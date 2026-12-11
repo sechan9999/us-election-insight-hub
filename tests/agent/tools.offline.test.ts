@@ -99,6 +99,24 @@ test("NOT_FOUND: an unknown district key", async () => {
   assert.equal(r.error.code, "NOT_FOUND");
 });
 
+test("near-miss district key: 경기도|부천 resolves to the merged 경기도|부천시 unit", async () => {
+  const r = await call("turnout", { election: 21, district_key: "경기도|부천" });
+  assert.equal(r.ok, true);
+  assert.equal(r.data.region.district_key, "경기도|부천시");
+});
+
+test("NOT_FOUND: a district key one character off suggests the real key", async () => {
+  const r = await call("turnout", { election: 21, district_key: "서울특별시|종루구" });
+  assert.equal(r.ok, false);
+  assert.equal(r.error.code, "NOT_FOUND");
+  assert.deepEqual(r.error.suggestions, ["서울특별시|종로구"]);
+});
+
+test("NOT_FOUND: a made-up district key gets no suggestions", async () => {
+  const r = await call("turnout", { election: 21, district_key: "서울특별시|없는구" });
+  assert.deepEqual(r.error.suggestions, []);
+});
+
 test("NOT_FOUND: a made-up sigungu gets no suggestions, so there is nothing to retry with", async () => {
   const r = await call("turnout", { election: 21, sido: "서울특별시", sigungu: "없는구" });
   assert.equal(r.ok, false);
