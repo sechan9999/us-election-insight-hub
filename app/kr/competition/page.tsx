@@ -89,6 +89,10 @@ const S = {
   },
   applyButton: { ko: '참가 신청 폼 열기 →', en: 'Open the entry form →' },
   guideLink: { ko: '참가자 가이드 (공식 규칙) →', en: 'Participant Guide (official rules) →' },
+  tutorialLink: {
+    ko: '스타터 튜토리얼 — K값 직접 계산해보기 →',
+    en: 'Starter tutorial — compute the K-value yourself (Korean) →',
+  },
   organizerHeading: { ko: '주최', en: 'Organizer' },
   organizerBody: {
     ko: 'Electoral Insights Hub (OhMyCode LLC). 협력 기관은 추후 공지합니다.',
@@ -387,6 +391,12 @@ export default async function CompetitionPage({
             className="mt-3 ml-3 inline-block text-sm font-medium text-blue-300 hover:underline"
           >
             {tr(lang, 'guideLink')}
+          </a>
+          <a
+            href="/kr/competition/tutorial"
+            className="mt-3 ml-3 inline-block text-sm font-medium text-blue-300 hover:underline"
+          >
+            {tr(lang, 'tutorialLink')}
           </a>
         </div>
 
