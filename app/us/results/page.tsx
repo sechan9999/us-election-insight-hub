@@ -22,8 +22,8 @@ const TITLES: Record<Lang, string> = {
   en: 'US Election Insights Hub — 2026 Midterm Final Results',
 };
 const DESCRIPTIONS: Record<Lang, string> = {
-  ko: '2026 미국 중간선거 최종 결과: 상원 56 대 44, 하원 최소 259석, 주지사 30 대 20. 선거 전 예측과 실제 결과 비교 포함.',
-  en: '2026 US midterm final results: Senate 56–44, House at least 259, governors 30–20, with the pre-election forecast scored against the outcome.',
+  ko: '2026 미국 중간선거 최종 결과: 상원 56 대 44, 하원 260 대 175, 주지사 30 대 20. 선거 전 예측과 실제 결과 비교 포함.',
+  en: '2026 US midterm final results: Senate 56–44, House 260–175, governors 30–20, with the pre-election forecast scored against the outcome.',
 };
 
 function langFrom(params: SearchParams): Lang {

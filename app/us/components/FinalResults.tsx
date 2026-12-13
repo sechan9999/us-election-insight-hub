@@ -43,12 +43,12 @@ export default function FinalResults({ lang, forecast, standalone }: { lang: Lan
         </div>
         <div className="rounded-lg border border-white/10 bg-black/20 p-4">
           <div className="text-sm text-neutral-400">
-            {t(lang, 'finalHouseLabel')} <span className="text-xs text-neutral-500">({t(lang, 'finalMin')})</span>
+            {t(lang, 'finalHouseLabel')}
           </div>
           <div className="mt-1 text-3xl font-bold">
-            <span className="text-blue-400">259</span>
+            <span className="text-blue-400">260</span>
             <span className="text-neutral-500"> – </span>
-            <span className="text-rose-400">173</span>
+            <span className="text-rose-400">175</span>
           </div>
           <p className="mt-2 text-sm text-neutral-300">{t(lang, 'finalHouseSub')}</p>
           <p className="mt-2 text-xs text-neutral-400">{t(lang, 'finalHouseTN')}</p>
@@ -92,7 +92,7 @@ export default function FinalResults({ lang, forecast, standalone }: { lang: Lan
                 {forecast.houseExpected.toFixed(1)} ({forecast.houseLo}–{forecast.houseHi})
               </td>
               <td className="py-2 pr-4 font-mono text-blue-300">
-                {t(lang, 'finalMin')} 259
+                260
               </td>
               <td className="py-2 text-amber-300">{t(lang, 'finalVsHouse')}</td>
             </tr>

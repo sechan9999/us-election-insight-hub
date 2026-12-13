@@ -301,10 +301,10 @@ const S = {
   langSwitch: { ko: 'English', en: '한국어' },
   // Final results (called, as of Nov 28, 2026) — verified against AP/NYT/state sources.
   finalTitle: { ko: '최종 결과', en: 'Final results' },
-  finalAsOf: { ko: '2026년 11월 28일 기준 · AP·NYT 판정', en: 'As of November 28, 2026 · AP and NYT calls' },
+  finalAsOf: { ko: '2026년 12월 13일 기준 · AP·NYT 판정', en: 'As of December 13, 2026 · AP and NYT calls' },
   finalNote: {
-    ko: '하원 2석은 아직 미확정이라 최종 의석은 더 늘어날 수 있습니다. 개표 수치는 인증 전 잠정치이며, 인증되는 대로 교체합니다.',
-    en: 'Two House seats are still uncalled, so the final total can still rise. Vote counts are interim until certification and will be replaced as states certify.',
+    ko: '하원 435석 전부 확정됐습니다. 개표 수치는 인증 전 잠정치이며, 인증되는 대로 교체합니다.',
+    en: 'All 435 House seats are called. Vote counts are interim until certification and will be replaced as states certify.',
   },
   finalSenateLabel: { ko: '상원', en: 'Senate' },
   finalHouseLabel: { ko: '하원', en: 'House' },
@@ -327,8 +327,8 @@ const S = {
     en: 'Seat 259: Tennessee 4th, Broderick, called Nov 24, by fewer than 400 votes',
   },
   finalHouseUncalled: {
-    ko: '미확정 2석: 루이지애나 5선거구(결선 12월 12일) · 루이지애나 6선거구(결선 12월 12일). 미네소타 1선거구 재검표 인증(12월 8일): 존슨 163,154표(49.58%), 핀스타드 162,837표(49.49%), 317표 차',
-    en: 'Uncalled (2): Louisiana 5th (runoff Dec 12) · Louisiana 6th (runoff Dec 12). Minnesota 1st recount certified (Dec 8): Johnson 163,154 (49.58%), Finstad 162,837 (49.49%), +317 votes',
+    ko: '루이지애나 결선(12월 12일): 5선거구 퍼먼트(공화당) 83,499표(57.90%), 무어 60,718표(42.10%) · 6선거구 미게즈(공화당) 80,132표(56.34%), 뱅크스 62,091표(43.66%). 미네소타 1선거구 재검표 인증(12월 8일): 존슨 163,154표(49.58%), 핀스타드 162,837표(49.49%), 317표 차',
+    en: 'Louisiana runoffs (Dec 12): 5th Firment (R) 83,499 (57.90%), Moore 60,718 (42.10%) · 6th Miguez (R) 80,132 (56.34%), Banks 62,091 (43.66%). Minnesota 1st recount certified (Dec 8): Johnson 163,154 (49.58%), Finstad 162,837 (49.49%), +317 votes',
   },
   finalGovSub: {
     ko: '36개 주 중 민주당 24곳 승리 · 2010년 이후 첫 민주당 다수',
