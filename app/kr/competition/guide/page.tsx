@@ -650,7 +650,7 @@ export default async function CompetitionGuidePage({
         <ul className="mt-2 list-disc space-y-2 pl-5 text-neutral-300">
           <li>
             Data exploration agent (ask questions, check figures, view tally sheets):{' '}
-            <A href="https://app.ohmycodellc.com/kr/agent">https://app.ohmycodellc.com/kr/agent</A>
+            <A href="https://app.ohmycodellc.com/kr/agent?lang=en">https://app.ohmycodellc.com/kr/agent?lang=en</A>
             <br />
             An answer permalink may be included in your entry as a record of how a figure was
             retrieved. Agent output itself is not a source: every figure must still be verified

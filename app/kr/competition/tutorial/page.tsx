@@ -549,7 +549,7 @@ print((1447/1134) / (46010/49528))             # 1.374`}</Code>
         </li>
         <li>
           <strong>Query with the data exploration agent.</strong> At{' '}
-          <A href="https://app.ohmycodellc.com/kr/agent">app.ohmycodellc.com/kr/agent</A> you can
+          <A href="https://app.ohmycodellc.com/kr/agent?lang=en">app.ohmycodellc.com/kr/agent?lang=en</A> you can
           look up district- and precinct-level votes and the location of the original tally sheets.
           Note, however, that an agent answer is a <strong>retrieval record</strong>, not a source.
           Cite the original (Guide rule 3.7).
