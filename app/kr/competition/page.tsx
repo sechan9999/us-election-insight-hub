@@ -91,7 +91,7 @@ const S = {
   guideLink: { ko: '참가자 가이드 (공식 규칙) →', en: 'Participant Guide (official rules) →' },
   tutorialLink: {
     ko: '스타터 튜토리얼 — K값 직접 계산해보기 →',
-    en: 'Starter tutorial — compute the K-value yourself (Korean) →',
+    en: 'Starter tutorial — compute the K-value yourself →',
   },
   organizerHeading: { ko: '주최', en: 'Organizer' },
   organizerBody: {
@@ -393,7 +393,7 @@ export default async function CompetitionPage({
             {tr(lang, 'guideLink')}
           </a>
           <a
-            href="/kr/competition/tutorial"
+            href={`/kr/competition/tutorial?lang=${lang}`}
             className="mt-3 ml-3 inline-block text-sm font-medium text-blue-300 hover:underline"
           >
             {tr(lang, 'tutorialLink')}

@@ -9,6 +9,7 @@ const PAGES = [
   { path: '/kr/competition/guide', changeFrequency: 'weekly', priority: 0.8 },
   { path: '/en/competition/guide', changeFrequency: 'weekly', priority: 0.8 },
   { path: '/kr/competition/tutorial', changeFrequency: 'weekly', priority: 0.8 },
+  { path: '/en/competition/tutorial', changeFrequency: 'weekly', priority: 0.8 },
   { path: '/kr/services', changeFrequency: 'weekly', priority: 0.8 },
   { path: '/en/services', changeFrequency: 'weekly', priority: 0.8 },
   { path: '/kr/competition/kang-sejin', changeFrequency: 'monthly', priority: 0.7 },
