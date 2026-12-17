@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Electoral Insights Hub — Google Maps Platform prototype</title>
+<style>
+  html,body{height:100%;margin:0;font-family:system-ui,sans-serif}
+  #map{height:100%}
+  #panel{position:absolute;top:12px;left:12px;background:#fff;padding:12px 16px;
+         border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.25);max-width:340px;z-index:5}
+  #panel h1{font-size:15px;margin:0 0 6px}
+  #panel p{font-size:13px;margin:0;color:#444}
+  .legend{margin-top:8px;font-size:12px;color:#444}
+  .sw{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px}
+</style>
+</head>
+<body>
+<div id="panel">
+  <h1>Electoral Insights Hub — Google Maps prototype</h1>
+  <p>Click a state to see its margin and source link. Values below are
+     <strong>demo placeholders</strong> — production joins verified Hub
+     results to county/precinct GeoJSON by FIPS code, with every figure
+     linked to its original tally sheet.</p>
+  <p class="legend">
+    <span class="sw" style="background:#1d4ed8"></span> Democratic margin&nbsp;
+    <span class="sw" style="background:#b91c1c"></span> Republican margin&nbsp;
+    <span class="sw" style="background:#d4d4d8"></span> No data
+  </p>
+</div>
+<div id="map"></div>
+<script>
+  // Restricted browser API key: HTTP-referrer limited to
+  // app.ohmycodellc.com/* (plus localhost while testing).
+  // Never commit a real key to a public repository.
+  const API_KEY = "YOUR_GOOGLE_MAPS_API_KEY";
+
+  // Demo data, keyed by state name to match the prototype GeoJSON.
+  // Production shape (keyed by FIPS instead):
+  //   { "13121": { margin: 12.4, label: "Fulton County, GA",
+  //                sourceUrl: "https://…/original-tally-sheet" } }
+  // margin = Democratic minus Republican, in percentage points.
+  const demo = {
+    "California":   { margin: 17.0, sourceUrl: "" },
+    "Texas":        { margin: -15.0, sourceUrl: "" },
+    "Florida":      { margin: -14.0, sourceUrl: "" },
+    "New York":     { margin: 11.8, sourceUrl: "" },
+    "Georgia":      { margin: -1.6, sourceUrl: "" },
+    "Arizona":      { margin: -5.0, sourceUrl: "" },
+    "Pennsylvania": { margin: -2.6, sourceUrl: "" },
+    "Wisconsin":    { margin: -0.8, sourceUrl: "" }
+  };
+
+  // Margin -> fill color. Deeper color = larger margin; capped at 20 pts.
+  function fillFor(margin) {
+    if (margin == null) return "#d4d4d8";
+    return margin >= 0 ? "#1d4ed8" : "#b91c1c";
+  }
+  function opacityFor(margin) {
+    if (margin == null) return 0.35;
+    return 0.25 + 0.6 * Math.min(Math.abs(margin), 20) / 20;
+  }
+
+  function initMap() {
+    const map = new google.maps.Map(document.getElementById("map"), {
+      center: { lat: 39.5, lng: -98.35 },
+      zoom: 4,
+      mapTypeControl: false,
+      streetViewControl: false
+    });
+
+    // State boundaries for the prototype. Production: Hub-owned
+    // county/precinct GeoJSON served from Cloud Storage.
+    map.data.loadGeoJson(
+      "https://raw.githubusercontent.com/PublicaMundi/MappingAPI/master/data/geojson/us-states.json"
+    );
+
+    map.data.setStyle((f) => {
+      const row = demo[f.getProperty("name")];
+      const margin = row ? row.margin : null;
+      return {
+        fillColor: fillFor(margin),
+        fillOpacity: opacityFor(margin),
+        strokeColor: "#fff",
+        strokeWeight: 1
+      };
+    });
+
+    const info = new google.maps.InfoWindow();
+    map.data.addListener("click", (e) => {
+      const name = e.feature.getProperty("name");
+      const row = demo[name];
+      let html = "<strong>" + name + "</strong><br>";
+      if (!row) {
+        html += "No demo value";
+      } else {
+        const party = row.margin >= 0 ? "D" : "R";
+        html += party + "+" + Math.abs(row.margin).toFixed(1) +
+                " (demo margin, pts)";
+        if (row.sourceUrl) {
+          html += '<br><a href="' + row.sourceUrl +
+                  '" target="_blank" rel="noopener">Original tally sheet</a>';
+        }
+      }
+      info.setContent(html);
+      info.setPosition(e.latLng);
+      info.open(map);
+    });
+  }
+
+  const s = document.createElement("script");
+  s.src = "https://maps.googleapis.com/maps/api/js?key=" + API_KEY +
+          "&callback=initMap";
+  s.async = true;
+  document.head.appendChild(s);
+</script>
+</body>
+</html>
