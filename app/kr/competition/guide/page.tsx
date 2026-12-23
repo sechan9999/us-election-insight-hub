@@ -113,15 +113,15 @@ export default async function CompetitionGuidePage({
         <p className="mt-2 text-sm text-neutral-400">
           {lang === 'ko' ? (
             <>
-              공식 규칙, 2026년 11월 3일 주최 측 승인. In-kind 상품은 OhMyCode LLC 제공, 심사위원은
-              주최 측과 초빙 전문가(강세진 연구위원 — 새로운 사회를 여는 연구원; 피에르-제롬 베르주롱(Pierre-Jérôme Bergeron) — 데이터 사이언스 컨설턴트), 문의:{' '}
+              공식 규칙, 2026년 11월 3일 주최 측 승인. In-kind 상품은 OhMyCode LLC 제공, 심사위원:
+              HeeKyoung Chun(주최 측), 강세진 선임연구위원(새로운 사회를 여는 연구원), 피에르-제롬 베르주롱(Pierre-Jérôme Bergeron, 데이터 사이언스 컨설턴트). 문의:{' '}
               <A href="mailto:tcgyver@jnctv.com">tcgyver@jnctv.com</A>.
             </>
           ) : (
             <>
               Official rules, approved by the organizer on November 3, 2026. In-kind prizes provided
-              by OhMyCode LLC; judging panel: organizer plus invited experts (Sejin Kang, Research
-              Fellow — Saesayon Institute for New Society; Pierre-Jérôme Bergeron, Data Science Consultant); questions:{' '}
+              by OhMyCode LLC; judging panel: HeeKyoung Chun (organizer), Se-jin Kang (Sr. Research
+              Fellow, Saesayon), and Pierre-Jérôme Bergeron (Data Science Consultant); questions:{' '}
               <A href="mailto:tcgyver@jnctv.com">tcgyver@jnctv.com</A>.
             </>
           )}
@@ -194,7 +194,7 @@ export default async function CompetitionGuidePage({
                 </A>
               </li>
               <li>
-                <strong>제출 마감:</strong> 2026년 12월 31일(목).
+                <strong>제출 마감:</strong> 2026년 12월 31일(목) 자정 EST.
               </li>
               <li>
                 <strong>심사:</strong> 2027년 1월 초.
@@ -279,15 +279,16 @@ export default async function CompetitionGuidePage({
             <ul className="mt-2 list-disc space-y-1 pl-5 text-neutral-300">
               <li>현금 상금: 1등 $1,000.</li>
               <li>
-                2~3등: Hub Contributor 6개월 — 별도 샌드박스 클라우드 프로젝트 접근(1인 $100
-                상한, Gemini API 사용 가능), Google AI Pro 6개월(Antigravity Pro + Gemini
-                앱), 수상작 Hub 게재. 최소 권한으로 부여하며 기간 종료 시 접근을 회수합니다.
+                Hub Contributor 6개월 (2~3등): 샌드박스 클라우드 크레딧 1인 $100 + Google AI
+                Pro 6개월 + 수상작 Hub 게재. 최소 권한으로 부여하며 기간 종료 시 접근을
+                회수합니다.
               </li>
             </ul>
             <h3 className="mt-6 font-semibold">3.10 실격</h3>
             <p className="mt-2 leading-relaxed text-neutral-300">
               다음 경우 실격됩니다. 날조했거나 검증할 수 없는 수치, 후보·정당·정책에 대한 추천이나
-              평가, 표절, 비공개 또는 접근할 수 없는 결과물, 마감(2026년 12월 31일) 이후 제출.
+              평가, 표절, 비공개 또는 접근할 수 없는 결과물, 마감(2026년 12월 31일 자정 EST)
+              이후 제출.
             </p>
             <h3 className="mt-6 font-semibold">3.11 공개 및 개인정보</h3>
             <p className="mt-2 leading-relaxed text-neutral-300">
@@ -389,9 +390,9 @@ export default async function CompetitionGuidePage({
             <h3 className="mt-6 font-semibold">5.2 심사 절차</h3>
             <p className="mt-2 leading-relaxed text-neutral-300">
               심사는 2027년 1월 초에 진행됩니다. 수상작은 2027년 1월 15일에 발표되며, 참가 신청
-              폼에 적힌 연락 이메일로 통지합니다. 심사위원: 주최 측과 초빙 전문가 — 강세진 연구위원(새로운
-              사회를 여는 연구원)과 피에르-제롬 베르주롱(Pierre-Jérôme Bergeron) 데이터 사이언스 컨설턴트가 온라인 심사위원으로 참여합니다. 추가 위원은 확정되는 대로
-              공지합니다.
+              폼에 적힌 연락 이메일로 통지합니다. 심사위원: HeeKyoung Chun(주최 측), 강세진
+              선임연구위원(새로운 사회를 여는 연구원), 피에르-제롬 베르주롱(Pierre-Jérôme
+              Bergeron, 데이터 사이언스 컨설턴트).
             </p>
 
             <h2 className="mt-10 text-xl font-bold">6. 자주 묻는 질문</h2>
@@ -510,7 +511,7 @@ export default async function CompetitionGuidePage({
             <A href="https://forms.gle/97UHnHhM1gMDAuQH8">https://forms.gle/97UHnHhM1gMDAuQH8</A>
           </li>
           <li>
-            <strong>Submission deadline:</strong> December 31, 2026 (Thursday).
+            <strong>Submission deadline:</strong> midnight EST, December 31, 2026 (Thursday).
           </li>
           <li>
             <strong>Judging:</strong> early January 2027.
@@ -597,13 +598,13 @@ export default async function CompetitionGuidePage({
         <h3 className="mt-6 font-semibold">3.9 Prizes</h3>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-neutral-300">
           <li>Cash prize: $1,000 to the first-place entry.</li>
-          <li>2nd–3rd place: Hub Contributor for 6 months — access to a separate sandbox cloud project ($100 cap each; Gemini API available), Google AI Pro for 6 months (Antigravity Pro + Gemini app), and winning work published on the Hub. Access is least-privilege and revoked at the end of the term.</li>
+          <li>Hub Contributor for 6 months (2nd–3rd place): sandbox cloud credits ($100 per person) + Google AI Pro for 6 months + winning work published on the Hub. Access is least-privilege and revoked at the end of the term.</li>
         </ul>
         <h3 className="mt-6 font-semibold">3.10 Disqualification</h3>
         <p className="mt-2 leading-relaxed text-neutral-300">
           Entries are disqualified for: fabricated or unverifiable figures; recommendations or
           evaluations of candidates, parties, or policies; plagiarism; private or inaccessible
-          deliverables; late submissions (after December 31, 2026).
+          deliverables; late submissions (after midnight EST, December 31, 2026).
         </p>
         <h3 className="mt-6 font-semibold">3.11 Publication and privacy</h3>
         <p className="mt-2 leading-relaxed text-neutral-300">
@@ -705,9 +706,9 @@ export default async function CompetitionGuidePage({
         <h3 className="mt-6 font-semibold">5.2 Process</h3>
         <p className="mt-2 leading-relaxed text-neutral-300">
           Judging takes place in early January 2027. Winners are announced on January 15, 2027, and
-          notified via the contact email in the entry form. Judging panel: the organizer plus
-          invited experts — Sejin Kang, Research Fellow at the Saesayon Institute for New Society,
-          and Pierre-Jérôme Bergeron, Data Science Consultant, serve as online judges. Additional judges will be announced as confirmed.
+          notified via the contact email in the entry form. Judging panel: HeeKyoung Chun
+          (organizer), Se-jin Kang (Sr. Research Fellow, Saesayon), and Pierre-Jérôme Bergeron
+          (Data Science Consultant).
         </p>
 
         <h2 className="mt-10 text-xl font-bold">6. FAQ</h2>
