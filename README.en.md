@@ -17,7 +17,7 @@ A 60-second Korean-language promo for the 2026 midterm forecast platform. It vis
 ### Explore
 
 🗺️ **County maps** — https://app.ohmycodellc.com/maps
-All 3,100 US counties at a glance. Switch between three views: 2024 presidential vote-share map, 2020→2024 swing map, and the state-level diploma divide map. Bachelor's share vs. Democratic vote share: r = +0.44 — America's geography in numbers.
+All 3,100 US counties at a glance. Switch between three views: 2024 presidential vote-share map, 2020→2024 swing map, and the state-level diploma divide map. Adults with a bachelor's degree or higher vs. Democratic vote share: r = +0.56 — America's geography in numbers.
 
 ❓ **Ask the Data** — https://app.ohmycodellc.com/ask
 "Which Texas counties shifted most toward Republicans?" Ask in English and AI writes the SQL. Explore 3,100 counties of election data by conversation, not queries.
@@ -69,9 +69,9 @@ Descriptive (not predictive) maps of county-level 2020/2024 presidential returns
 
 - **2024 vote share**: 2024 Democratic vote share by county (Harvard MEDSL county presidential returns 2000–2024)
 - **2020→2024 swing**: county-level change in Democratic vote share, 2020→2024
-- **Diploma divide by state**: per-state education slope — from a within-state county regression (controls: income, race, age, density, population), "1pp more bachelor's graduates → +Xpp Democratic vote share". Static state map with value labels on top (gray = not significant; states with <15 counties excluded), sorted bar chart with 95% CIs below. Pooled national slope 1.49pp; strongest in NY 3.93pp, AZ 3.15pp, NC 2.60pp.
+- **Diploma divide by state**: per-state education slope — from a within-state county regression (controls: income, race, age, density, population), "1pp more adults 25+ with a bachelor's degree or higher → +Xpp Democratic vote share". Static state map with value labels on top (gray = not significant; states with <15 counties excluded), sorted bar chart with 95% CIs below. National slope 0.73pp; strongest in CA 1.30pp, CO 1.27pp, NY 1.23pp.
 
-Pipeline: `fetch_acs.py` (Census ACS 2022 5yr) + `join_data.py` (MEDSL join) → `make_map.py` / `make_swing.py` → `public/map_2024.html`, `public/swing_map.html`. The state map is `public/state_divide_map.html`, built by the county_robustness analysis.
+Pipeline: `fetch_acs.py` (Census ACS 2022 5yr) + `join_data.py` (MEDSL join) → `make_map.py` / `make_swing.py` built the first versions of `public/map_2024.html` and `public/swing_map.html`. Since December 24, 2026, `make_paper2_maps.py` fills these two and `public/state_divide_map.html` with the data of version 4 of the paper (3,104 counties). Do not rerun `make_map.py` or `make_swing.py` on their own, because they bring the old data back.
 
 ## Model (`app/us/lib/forecast.ts`)
 

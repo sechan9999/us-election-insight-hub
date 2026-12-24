@@ -7,27 +7,27 @@ const TABS = [
     label: '2024 vote share',
     labelKo: '2024 득표율',
     summary:
-      'Democratic vote share by county in the 2024 presidential election (3,106 counties, Harvard MEDSL). The diploma divide is visible: counties with more college graduates vote more Democratic (r = +0.44).',
+      'Democratic vote share by county in the 2024 presidential election (3,104 counties, MEDSL). The diploma divide is visible: counties where more adults have a bachelor’s degree or higher vote more Democratic (r = +0.56).',
     summaryKo:
-      '2024년 대선 카운티별 민주당 득표율 (3,106개 카운티, Harvard MEDSL). 학력 격차가 뚜렷합니다: 대졸 비율이 높은 카운티일수록 민주당 득표율이 높습니다 (r = +0.44).',
+      '2024년 대선 카운티별 민주당 득표율 (3,104개 카운티, MEDSL). 학력 격차가 뚜렷합니다: 학사 이상 학위를 가진 성인의 비율이 높은 카운티일수록 민주당 득표율이 높습니다 (r = +0.56).',
   },
   {
     src: '/swing_map.html',
     label: '2020→2024 swing',
     labelKo: '2020→2024 스윙',
     summary:
-      'Change in Democratic vote share from 2020 to 2024 by county. The shift toward Republicans was broad-based: a decomposition shows a uniform −2.5 to −3.0pp choice effect across all education quintiles, with turnout effects of +3.8 to +5.7pp.',
+      'Change in Democratic vote share from 2020 to 2024 by county (3,104 counties). The shift toward Republicans was broad: 87% of counties moved that way, by 1.6 points on average. The vote-choice component was negative in every education quintile (−0.7 to −1.3 points), and the turnout component was between −0.6 and +0.02 points.',
     summaryKo:
-      '2020→2024년 카운티별 민주당 득표율 변화. 공화당으로의 이동은 광범위했습니다: 분해 분석에 따르면 모든 학력 5분위에서 −2.5~−3.0%p의 균일한 선택 효과가 있었고, 투표율 효과는 +3.8~+5.7%p였습니다.',
+      '2020→2024년 카운티별 민주당 득표율 변화 (3,104개 카운티). 공화당 쪽 이동은 폭넓었습니다: 카운티의 87%가 그쪽으로 움직였고, 평균 이동 폭은 1.6%포인트입니다. 투표 선택 성분은 모든 교육 5분위에서 음수였고(−0.7~−1.3%포인트), 투표율 성분은 −0.6에서 +0.02%포인트 사이였습니다.',
   },
   {
     src: '/state_divide_map.html',
     label: 'Diploma divide by state',
     labelKo: '주별 학력 격차',
     summary:
-      'Per-state slope: how much Democratic vote share rises per 1pp of bachelor\u2019s share (county regression controlling for income, race, age, density, population). National pooled slope +1.49pp; strongest in NY (+3.93), AZ (+3.15), NC (+2.60); weakest in SD, LA, NE.',
+      'Slope within each state: points of Democratic vote share per point of adults 25+ with a bachelor’s degree or higher (county regression controlling for income, race, age, density, population). National slope 0.73. Among states with at least 15 counties, strongest in CA (1.30), CO (1.27), NY (1.23); weakest in SD (0.07), LA (0.14), NE (0.21).',
     summaryKo:
-      '주별 기울기: 대졸 비율 1%p 상승 시 민주당 득표율 상승폭 (소득·인종·연령·밀도·인구 통제 카운티 회귀). 전국 통합 기울기 +1.49%p; 가장 강한 주는 NY (+3.93), AZ (+3.15), NC (+2.60); 가장 약한 주는 SD, LA, NE.',
+      '주별 기울기: 25세 이상 인구 가운데 학사 이상 학위를 가진 사람의 비율이 1%포인트 높을 때 민주당 득표율이 몇 %포인트 높은지 나타냅니다 (소득, 인종, 연령, 밀도, 인구를 통제한 카운티 회귀). 전국 기울기는 0.73입니다. 카운티가 15개 이상인 주 가운데 가장 큰 곳은 CA (1.30), CO (1.27), NY (1.23), 가장 작은 곳은 SD (0.07), LA (0.14), NE (0.21)입니다.',
   },
   {
     src: '/group_maps.html',

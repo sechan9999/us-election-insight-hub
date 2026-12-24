@@ -17,7 +17,7 @@
 ### 둘러보기
 
 🗺️ **카운티 지도** — https://app.ohmycodellc.com/maps
-미국 3,100개 카운티를 한눈에. 2024년 대선 득표율 지도, 2020→2024년 스윙 지도, 그리고 주별 학력 격차 지도까지 세 가지 뷰를 오가며 보세요. 대졸 비율과 민주당 득표율의 상관계수 +0.44 — 숫자로 확인하는 미국의 지형.
+미국 3,100개 카운티를 한눈에. 2024년 대선 득표율 지도, 2020→2024년 스윙 지도, 그리고 주별 학력 격차 지도까지 세 가지 뷰를 오가며 보세요. 학사 이상 학위를 가진 성인의 비율과 민주당 득표율의 상관계수 +0.56 — 숫자로 확인하는 미국의 지형.
 
 ❓ **Ask the Data** — https://app.ohmycodellc.com/ask
 "텍사스에서 공화당으로 가장 많이 이동한 카운티는?" 영어로 질문하면 AI가 SQL을 짜서 답합니다. 3,100개 카운티 데이터를 직접 쿼리하지 않고도, 말로 물어보고 표로 받는 선거 데이터 탐색.
@@ -56,9 +56,9 @@
 
 - **2024 vote share**: 카운티별 2024년 민주당 득표율 (Harvard MEDSL county presidential returns 2000–2024)
 - **2020→2024 swing**: 카운티별 2020→2024 민주당 득표율 변화
-- **Diploma divide by state**: 주별 학력 기울기 — 각 주 안에서 카운티 회귀(통제: 소득·인종·연령·밀도·인구)로 추정한 "대졸 비율 1%p↑ → 민주당 득표율 +X%p". 상단은 정적 주 지도(값 라벨 포함, 유의하지 않은 주는 회색, 카운티 15개 미만 주는 제외), 하단은 95% 신뢰구간 막대차트(정렬). 전국 통합 기울기 1.49pp, 최강 NY 3.93pp·AZ 3.15pp·NC 2.60pp.
+- **Diploma divide by state**: 주별 학력 기울기 — 각 주 안에서 카운티 회귀(통제: 소득·인종·연령·밀도·인구)로 추정한 "25세 이상 인구 중 학사 이상 비율 1%p↑ → 민주당 득표율 +X%p". 상단은 정적 주 지도(값 라벨 포함, 유의하지 않은 주는 회색, 카운티 15개 미만 주는 제외), 하단은 95% 신뢰구간 막대차트(정렬). 전국 기울기 0.73pp, 최강 CA 1.30pp·CO 1.27pp·NY 1.23pp.
 
-파이프라인: `fetch_acs.py` (Census ACS 2022 5yr) + `join_data.py` (MEDSL 결합) → `make_map.py` / `make_swing.py` → `public/map_2024.html`, `public/swing_map.html`. 주별 지도는 county_robustness 분석에서 생성한 `public/state_divide_map.html`.
+파이프라인: `fetch_acs.py` (Census ACS 2022 5yr) + `join_data.py` (MEDSL 결합) → `make_map.py` / `make_swing.py`로 `public/map_2024.html`과 `public/swing_map.html`의 첫 판을 만들었습니다. 2026년 12월 24일부터는 `make_paper2_maps.py`가 두 지도와 `public/state_divide_map.html`에 논문 V4의 자료(3,104개 카운티)를 넣습니다. `make_map.py`와 `make_swing.py`만 다시 돌리면 이전 자료로 돌아갑니다.
 
 ## 모델 (`app/us/lib/forecast.ts`)
 

@@ -1,7 +1,7 @@
 'use client';
 
-// "Research" tab — the MPSA 2027 submitted paper on the diploma divide.
-// Content: app/us/lib/paper.ts (submitted abstract/keywords, 2026-10-13).
+// "Research" tab — the MPSA 2027 paper on the diploma divide.
+// Content: app/us/lib/paper.ts (final paper, version 4, 2026-12-24).
 
 import {
   PAPER_ABSTRACT,
@@ -51,7 +51,7 @@ export default function PaperTab({ lang }: { lang: Lang }) {
 
       {/* Findings */}
       <SectionHead>{tr(lang, PAPER_FINDINGS.heading)}</SectionHead>
-      <div className="mt-3 grid gap-4 md:grid-cols-3">
+      <div className="mt-3 grid gap-4 md:grid-cols-2">
         {PAPER_FINDINGS.items.map((f) => (
           <div key={f.n} className="rounded-xl border border-white/10 bg-white/[0.02] p-5">
             <div className="flex h-8 w-8 items-center justify-center rounded-md bg-sky-500/20 text-sm font-bold text-sky-300">
