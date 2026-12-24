@@ -36,12 +36,12 @@ const S = {
   svc1Points: {
     ko: [
       '투표율·득표율·스윙·마진·재검표 분석 (대선별·시도별·투표구별)',
-      '모든 수치는 개표상황표 원본과 대조 가능 — 주장이 아니라 원본으로 확인',
+      '모든 수치는 공개된 원본 기록과 대조 가능 — 주장이 아니라 원본으로 확인',
       '분석 방법과 소스 코드 공개, 같은 자료로 재현 가능',
     ],
     en: [
       'Turnout, vote share, swing, margin, and recount analysis — by election, province, and precinct',
-      'Every figure verifiable against the original tally sheets — verify with the originals, not with claims',
+      'Every figure verifiable against the published original records — verify with the originals, not with claims',
       'Methods and source code public; reproducible from the same materials',
     ],
   },
