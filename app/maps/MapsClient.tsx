@@ -94,6 +94,7 @@ export default function MapsClient() {
             borderRadius: 8,
             border: '1px solid #d4d4d8',
             background: '#ffffff',
+            color: '#3f3f46',
             fontSize: 13,
             cursor: 'pointer',
           }}
