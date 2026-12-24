@@ -1,6 +1,6 @@
 // Services offered by OhMyCode LLC (Electoral Insights Hub), decided by HK
-// on 2026-12-08: the two services to promote are election data analysis
-// and the data analysis competition. Bilingual via ?lang=, like the
+// on 2026-12-08: election data analysis and the data analysis competition;
+// fraud detection service added 2026-12-24. Bilingual via ?lang=, like the
 // competition page; /en/services renders this page forced to English.
 
 import type { Metadata } from 'next';
@@ -10,12 +10,12 @@ import type { Lang } from '../../us/lib/i18n';
 type SearchParams = { lang?: string };
 
 const TITLE: Record<Lang, string> = {
-  ko: '서비스 — 선거 데이터 분석 · 데이터 분석 컴피티션 | Electoral Insights Hub',
-  en: 'Services — Election Data Analysis · Data Analysis Competition | Electoral Insights Hub',
+  ko: '서비스 — 선거 데이터 분석 · 데이터 분석 컴피티션 · 사기 탐지 | Electoral Insights Hub',
+  en: 'Services — Election Data Analysis · Data Analysis Competition · Fraud Detection | Electoral Insights Hub',
 };
 const DESCRIPTION: Record<Lang, string> = {
-  ko: 'OhMyCode LLC(Electoral Insights Hub)의 서비스: 18–21대 대선 데이터 분석 — 원본 대조와 재현이 가능한 투표율·득표율·스윙·마진 분석 — 그리고 공개 데이터 분석 컴피티션 개최.',
-  en: 'Services from OhMyCode LLC (Electoral Insights Hub): election data analysis over the 18th–21st Korean presidential elections — turnout, vote share, swing and margin, verifiable against the originals and reproducible — and open data analysis competitions.',
+  ko: 'OhMyCode LLC(Electoral Insights Hub)의 서비스: 18–21대 대선 데이터 분석, 공개 데이터 분석 컴피티션 개최, 그리고 의료 청구 사기·낭비·남용 탐지.',
+  en: 'Services from OhMyCode LLC (Electoral Insights Hub): election data analysis over the 18th–21st Korean presidential elections, open data analysis competitions, and fraud, waste, and abuse detection in healthcare claims.',
 };
 
 const S = {
@@ -25,8 +25,8 @@ const S = {
     en: 'Services',
   },
   intro: {
-    ko: 'OhMyCode LLC(Electoral Insights Hub)는 선거 데이터를 누구나 원본으로 확인하고 같은 자료로 분석할 수 있게 공개합니다. 그 위에 두 가지 서비스를 제공합니다: 선거 데이터 분석과 데이터 분석 컴피티션입니다.',
-    en: 'OhMyCode LLC (Electoral Insights Hub) publishes election data so that anyone can verify it against the originals and analyze from the same materials. On top of that open data we offer two services: election data analysis and data analysis competitions.',
+    ko: 'OhMyCode LLC(Electoral Insights Hub)는 선거 데이터를 누구나 원본으로 확인하고 같은 자료로 분석할 수 있게 공개합니다. 그 위에 세 가지 서비스를 제공합니다: 선거 데이터 분석, 데이터 분석 컴피티션, 그리고 사기 탐지 서비스입니다.',
+    en: 'OhMyCode LLC (Electoral Insights Hub) publishes election data so that anyone can verify it against the originals and analyze from the same materials. On top of that open data we offer three services: election data analysis, data analysis competitions, and fraud detection.',
   },
   svc1Title: { ko: '선거 데이터 분석', en: 'Election Data Analysis' },
   svc1Body: {
@@ -67,6 +67,23 @@ const S = {
   },
   svc2Announce: { ko: '컴피티션 안내 보기 →', en: 'See the competition announcement →' },
   svc2Guide: { ko: '참가자 가이드(공식 규칙) →', en: 'Participant guide (official rules) →' },
+  svc3Title: { ko: '사기 탐지 서비스', en: 'Fraud Detection Service' },
+  svc3Body: {
+    ko: '의료 청구 데이터에서 사기·낭비·남용(FWA)을 탐지합니다. ICD-10-HCC 및 NDC 표준 기반의 결정적 규칙 엔진이 의심 청구를 표시하고, 대규모 언어 모델(LLM)이 조사관에게 각 표시 사유를 설명합니다. 모델을 사용할 수 없을 때는 규칙만으로 동작합니다.',
+    en: 'Detection of fraud, waste, and abuse (FWA) in healthcare claims. A deterministic rule engine on ICD-10-to-HCC and NDC standards flags suspect claims, and a large language model (LLM) explains every flag to investigators — with a rule-only fallback when the model is unavailable.',
+  },
+  svc3Points: {
+    ko: [
+      'ICD-10-HCC·NDC 표준 기반 규칙 엔진으로 의심 청구 표시',
+      '모든 표시에 대한 LLM 설명 — 조사관이 근거를 직접 확인 가능',
+      '모델 장애 시 규칙 전용 폴백으로 탐지 지속',
+    ],
+    en: [
+      'Suspect claims flagged by a rule engine on ICD-10-to-HCC and NDC standards',
+      'An LLM explanation for every flag, so investigators can check the grounds',
+      'Rule-only fallback keeps detection running when the model is unavailable',
+    ],
+  },
   contactHeading: { ko: '문의', en: 'Contact' },
   contactBody: {
     ko: '서비스에 대한 문의는 아래 이메일로 보내주세요.',
@@ -76,7 +93,7 @@ const S = {
 
 type Key = keyof typeof S;
 const tr = (lang: Lang, k: Key) =>
-  k === 'svc1Points' || k === 'svc2Points'
+  k === 'svc1Points' || k === 'svc2Points' || k === 'svc3Points'
     ? (S[k][lang] as unknown as string[])
     : (S[k][lang] as string);
 
@@ -127,7 +144,7 @@ export default async function ServicesPage({
 }) {
   const lang = langFrom(await searchParams);
   const other: Lang = lang === 'ko' ? 'en' : 'ko';
-  // Structured data for the two services (no JSON-LD existed for services
+  // Structured data for the three services (no JSON-LD existed for services
   // before 2026-12-08).
   const servicesJsonLd = {
     '@context': 'https://schema.org',
@@ -162,6 +179,20 @@ export default async function ServicesPage({
           url: 'https://ohmycodellc.com/',
         },
         areaServed: 'KR',
+      },
+      {
+        '@type': 'Service',
+        name:
+          lang === 'ko' ? '사기 탐지 서비스' : 'Fraud Detection Service',
+        description:
+          lang === 'ko'
+            ? '의료 청구 데이터에서 사기·낭비·남용(FWA)을 탐지합니다. ICD-10-HCC 및 NDC 표준 기반 규칙 엔진이 의심 청구를 표시하고, LLM이 각 표시 사유를 설명합니다.'
+            : 'Detection of fraud, waste, and abuse (FWA) in healthcare claims: a rule engine on ICD-10-to-HCC and NDC standards flags suspect claims, and an LLM explains every flag.',
+        provider: {
+          '@type': 'Organization',
+          name: 'OhMyCode LLC',
+          url: 'https://ohmycodellc.com/',
+        },
       },
     ],
   };
@@ -235,6 +266,16 @@ export default async function ServicesPage({
               {tr(lang, 'svc2Guide')}
             </a>
           </div>
+        </div>
+
+        <div className="mt-4 rounded-xl border border-emerald-400/30 bg-emerald-400/5 p-5">
+          <h2 className="text-xl font-bold text-emerald-300">{tr(lang, 'svc3Title')}</h2>
+          <p className="mt-2 leading-relaxed text-neutral-200">{tr(lang, 'svc3Body')}</p>
+          <ul className="mt-3 list-disc space-y-1 pl-5 text-sm leading-relaxed text-neutral-300">
+            {(tr(lang, 'svc3Points') as string[]).map((p) => (
+              <li key={p}>{p}</li>
+            ))}
+          </ul>
         </div>
 
         <h2 className="mt-10 text-xl font-bold">{tr(lang, 'contactHeading')}</h2>
