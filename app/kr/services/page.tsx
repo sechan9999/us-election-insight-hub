@@ -30,8 +30,8 @@ const S = {
   },
   svc1Title: { ko: '선거 데이터 분석', en: 'Election Data Analysis' },
   svc1Body: {
-    ko: '18대(2012)부터 21대(2025)까지 네 번의 한국 대통령선거를 투표구 단위로 분석합니다. 전국 17개 시·도, 개표상황표 원본 36,342쪽과 공식 투표구 결과 85,000행 이상이 바탕입니다. 투표율·득표율·스윙·마진·재검표 지표를 다루며, 모든 수치는 원본 기록과 대조할 수 있고 같은 공개 자료로 재현할 수 있습니다. 비당파적입니다.',
-    en: 'Precinct-level analysis of four Korean presidential elections, the 18th (2012) through the 21st (2025). Built on 36,342 pages of original tally sheets and more than 85,000 rows of official precinct results across all 17 provinces. We cover turnout, vote share, swing, margin, and recount indicators; every figure can be checked against the original records and reproduced from the same public materials. Non-partisan.',
+    ko: '18대(2012)부터 21대(2025)까지 네 번의 한국 대통령선거를 투표구 단위로 분석합니다. 18·20·21대 개표상황표 48,912장(18대 12,586장, 20대 17,377장, 21대 18,949장)과 전국 17개 시·도의 공식 투표구 결과 85,000행 이상이 바탕입니다. 투표율·득표율·스윙·마진·재검표 지표를 다루며, 모든 수치는 원본 기록과 대조할 수 있고 같은 공개 자료로 재현할 수 있습니다. 비당파적입니다.',
+    en: 'Precinct-level analysis of four Korean presidential elections, the 18th (2012) through the 21st (2025). Built on 48,912 tally sheets from the 18th, 20th, and 21st elections (12,586, 17,377, and 18,949) and more than 85,000 rows of official precinct results across all 17 provinces. We cover turnout, vote share, swing, margin, and recount indicators; every figure can be checked against the original records and reproduced from the same public materials. Non-partisan.',
   },
   svc1Points: {
     ko: [
