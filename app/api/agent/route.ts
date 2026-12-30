@@ -29,6 +29,17 @@ const MAX_ITERATIONS = 4;
 
 const RATE_WINDOW_MS = 60_000;
 const RATE_LIMIT = 20;
+// Daily hard cap: total agent requests per UTC day across all IPs.
+// In-memory per instance; set AGENT_DAILY_HARD_CAP to override.
+const DAILY_HARD_CAP = Number(process.env.AGENT_DAILY_HARD_CAP || 500);
+let dailyCount = 0;
+let dailyDay = "";
+function dailyCapExceeded(): boolean {
+  const day = new Date().toISOString().slice(0, 10);
+  if (day !== dailyDay) { dailyDay = day; dailyCount = 0; }
+  dailyCount += 1;
+  return dailyCount > DAILY_HARD_CAP;
+}
 const rateBuckets = new Map<string, { count: number; resetAt: number }>();
 function rateLimited(ip: string): boolean {
   const now = Date.now();
@@ -314,6 +325,9 @@ export async function POST(req: NextRequest) {
 
 async function handle(req: NextRequest, t0: number, usage: Usage) {
   try {
+    if (dailyCapExceeded()) {
+      return NextResponse.json({ error: "Daily limit reached. Please try again tomorrow." }, { status: 429 });
+    }
     if (rateLimited(clientIp(req))) {
       return NextResponse.json({ error: "Too many requests. Please wait a minute and try again." }, { status: 429 });
     }
