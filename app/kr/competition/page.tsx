@@ -159,12 +159,13 @@ const ROADMAP: RoadmapPhase[] = [
     done: true,
   },
   {
-    title: { ko: '3. 접수 시작', en: '3. Entries open' },
+    title: { ko: '3. 접수 마감', en: '3. Entries closed' },
     desc: {
       ko: '접수는 마감됐습니다. 규칙은 참가자 가이드를 확인하세요.',
       en: 'Entries are closed. See the Participant Guide for the rules.',
     },
-    now: true,
+    now: false,
+    done: true,
   },
   {
     title: { ko: '4. 제출 마감', en: '4. Submission deadline' },
@@ -173,7 +174,8 @@ const ROADMAP: RoadmapPhase[] = [
       en: 'Deadline for submitting analysis entries.',
     },
     now: false,
-    date: { ko: '2026년 12월 31일(목) 자정 EST', en: 'Midnight EST, Dec 31, 2026 (Thu)' },
+    done: true,
+    date: { ko: '2026년 12월 31일(목) 11:59 PM EST', en: '11:59 PM EST, Dec 31, 2026 (Thu)' },
   },
   {
     title: { ko: '5. 심사', en: '5. Judging' },
@@ -181,7 +183,7 @@ const ROADMAP: RoadmapPhase[] = [
       ko: '원본 대조 검증과 심사 기준에 따른 평가.',
       en: 'Verification against the originals and evaluation by the judging criteria.',
     },
-    now: false,
+    now: true,
     date: { ko: '2027년 1월 초', en: 'Early Jan 2027' },
   },
   {
