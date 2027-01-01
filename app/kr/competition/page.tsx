@@ -95,8 +95,8 @@ const S = {
   },
   organizerHeading: { ko: '주최', en: 'Organizer' },
   organizerBody: {
-    ko: 'Electoral Insights Hub (OhMyCode LLC). 협력 기관은 추후 공지합니다.',
-    en: 'Electoral Insights Hub (OhMyCode LLC). Partner organizations will be announced later.',
+    ko: 'Electoral Insights Hub (OhMyCode LLC). 협력 기관·후원: JNC TV.',
+    en: 'Electoral Insights Hub (OhMyCode LLC). Partner / sponsor: JNC TV.',
   },
   sponsor: { ko: '후원:', en: 'Sponsor:' },
   neutrality: {
