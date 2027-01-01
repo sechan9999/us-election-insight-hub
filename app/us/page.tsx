@@ -83,8 +83,8 @@ function CompetitionBanner({ lang }: { lang: Lang }) {
         className="inline-block rounded-full border border-amber-400/40 bg-amber-400/10 px-4 py-2 text-sm font-medium text-amber-300 hover:bg-amber-400/20"
       >
         {lang === 'ko'
-          ? '🏆 18–21대 대선 데이터 분석 컴피티션 — 접수 중 · 12월 31일 마감 →'
-          : '🏆 18th–21st Korean Presidential Election Data Analysis Competition — accepting entries until Dec 31 →'}
+          ? '🏆 18–21대 대선 데이터 분석 컴피티션 — 접수 마감 · 1월 15일 결과 발표 →'
+          : '🏆 18th–21st Korean Presidential Election Data Analysis Competition — entries closed · winners Jan 15 →'}
       </a>
     </div>
   );

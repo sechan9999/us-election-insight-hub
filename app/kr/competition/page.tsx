@@ -20,13 +20,13 @@ const TITLE: Record<Lang, string> = {
   en: '18th–21st Presidential Election Data Analysis Competition — Electoral Insights Hub',
 };
 const DESCRIPTION: Record<Lang, string> = {
-  ko: '18대(2012)–21대(2025) 대통령선거 데이터를 같은 공개 자료로 분석하고 원본으로 검증하는 데이터 분석 컴피티션. 상금 1등 $1,000 + 2~3등 Hub Contributor 6개월(클라우드·Gemini·Antigravity Pro). 접수 중.',
-  en: 'A data analysis competition over the 18th (2012)–21st (2025) Korean presidential election data: analyze from the same public materials and verify every figure against the originals. Prizes: $1,000 (first place) + Hub Contributor for 6 months for 2nd–3rd place (cloud, Gemini, Antigravity Pro). Accepting entries.',
+  ko: '18대(2012)–21대(2025) 대통령선거 데이터를 같은 공개 자료로 분석하고 원본으로 검증하는 데이터 분석 컴피티션. 상금 1등 $1,000 + 2~3등 Hub Contributor 6개월(클라우드·Gemini·Antigravity Pro). 접수 마감 (2026년 12월 31일 11:59 PM EST).',
+  en: 'A data analysis competition over the 18th (2012)–21st (2025) Korean presidential election data: analyze from the same public materials and verify every figure against the originals. Prizes: $1,000 (first place) + Hub Contributor for 6 months for 2nd–3rd place (cloud, Gemini, Antigravity Pro). Entries closed (December 31, 2026, 11:59 PM EST).',
 };
 
 const S = {
   back: { ko: '한국 선거 섹션으로', en: 'Back to the Korea section' },
-  status: { ko: '접수 중', en: 'Accepting entries' },
+  status: { ko: '접수 마감 (12월 31일 11:59 PM EST)', en: 'Entries closed (Dec 31, 11:59 PM EST)' },
   heading: {
     ko: '18–21대 대선 데이터 분석 컴피티션',
     en: '18th–21st Presidential Election Data Analysis Competition',
@@ -36,8 +36,8 @@ const S = {
     en: 'Verify with the originals, not with claims',
   },
   intro: {
-    ko: '선거 데이터를 전면 공개하고, 누구나 같은 자료로 분석하고 검증하게 하는 일. 그 첫 사업으로 18대부터 21대까지의 대통령선거 데이터를 대상으로 한 데이터 분석 컴피티션을 개최합니다. 접수 중입니다.',
-    en: 'Publish election data in full, so that anyone can analyze and verify from the same materials. As a first project, we are holding a data analysis competition over the presidential election data from the 18th through the 21st elections. Entries are open now.',
+    ko: '선거 데이터를 전면 공개하고, 누구나 같은 자료로 분석하고 검증하게 하는 일. 그 첫 사업으로 18대부터 21대까지의 대통령선거 데이터를 대상으로 한 데이터 분석 컴피티션을 개최했습니다. 접수는 2026년 12월 31일 11:59 PM EST에 마감됐습니다.',
+    en: 'Publish election data in full, so that anyone can analyze and verify from the same materials. As a first project, we are holding a data analysis competition over the presidential election data from the 18th through the 21st elections. Entries closed at 11:59 PM EST on December 31, 2026.',
   },
   backgroundHeading: { ko: '배경', en: 'Background' },
   backgroundBody: {
@@ -66,8 +66,8 @@ const S = {
   },
   scheduleHeading: { ko: '일정 · 참가 · 심사', en: 'Schedule · eligibility · judging' },
   scheduleBody: {
-    ko: '접수 중입니다. 참가 신청 폼으로 제출하며, 마감은 2026년 12월 31일 자정 EST, 결과 발표는 2027년 1월 15일입니다. 참가 자격, 제출 방식, 심사 기준은 참가자 가이드(공식 규칙)에 공지되어 있습니다.',
-    en: 'Entries are open now via the entry form. Submission deadline is midnight EST, December 31, 2026, and winners will be announced January 15, 2027. Eligibility, submission method, and judging criteria are published in the Participant Guide (official rules).',
+    ko: '접수는 2026년 12월 31일 11:59 PM EST에 마감됐습니다. 결과 발표는 2027년 1월 15일입니다. 참가 자격, 제출 방식, 심사 기준은 참가자 가이드(공식 규칙)에 공지되어 있습니다.',
+    en: 'Entries closed at 11:59 PM EST on December 31, 2026. Winners will be announced January 15, 2027. Eligibility, submission method, and judging criteria are published in the Participant Guide (official rules).',
   },
   judgesHeading: { ko: '심사위원', en: 'Judging panel' },
   judgesBody: {
@@ -76,16 +76,16 @@ const S = {
   },
   roadmapHeading: { ko: '로드맵', en: 'Roadmap' },
   roadmapIntro: {
-    ko: '규칙이 공지되었고 접수 중입니다. 접수 마감(2026년 12월 31일 자정 EST)과 결과 발표(2027년 1월 15일)는 확정되었습니다.',
-    en: 'Rules are published and entries are open. Submission deadline (midnight EST, December 31, 2026) and winners announcement (January 15, 2027) are confirmed.',
+    ko: '접수는 2026년 12월 31일 11:59 PM EST에 마감됐고, 심사 중입니다. 결과 발표는 2027년 1월 15일입니다.',
+    en: 'Entries closed at 11:59 PM EST on December 31, 2026, and judging is under way. Winners will be announced January 15, 2027.',
   },
   roadmapNow: { ko: '진행 중', en: 'In progress' },
   roadmapDone: { ko: '완료', en: 'Done' },
   roadmapTbd: { ko: '추후 공지', en: 'TBD' },
-  applyHeading: { ko: '참가 신청 — 접수 중', en: 'Apply — entries open' },
+  applyHeading: { ko: '참가 신청 — 접수 마감', en: 'Apply — entries closed' },
   applyBody: {
-    ko: '참가 신청 폼으로 결과물을 제출합니다. 마감: 2026년 12월 31일 자정 EST, 결과 발표: 2027년 1월 15일.',
-    en: 'Submit your entry via the entry form. Deadline: midnight EST, December 31, 2026. Winners announced January 15, 2027.',
+    ko: '접수는 2026년 12월 31일 11:59 PM EST에 마감됐습니다. 결과 발표: 2027년 1월 15일.',
+    en: 'Entries closed at 11:59 PM EST on December 31, 2026. Winners announced January 15, 2027.',
   },
   applyButton: { ko: '참가 신청 폼 열기 →', en: 'Open the entry form →' },
   guideLink: { ko: '참가자 가이드 (공식 규칙) →', en: 'Participant Guide (official rules) →' },
@@ -161,8 +161,8 @@ const ROADMAP: RoadmapPhase[] = [
   {
     title: { ko: '3. 접수 시작', en: '3. Entries open' },
     desc: {
-      ko: '접수 중입니다. 참가 신청 폼으로 제출합니다. 규칙은 참가자 가이드를 확인하세요.',
-      en: 'Entries are open now via the entry form. See the Participant Guide for the rules.',
+      ko: '접수는 마감됐습니다. 규칙은 참가자 가이드를 확인하세요.',
+      en: 'Entries are closed. See the Participant Guide for the rules.',
     },
     now: true,
   },
